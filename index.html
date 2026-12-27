@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>taehyunyoon.org — Tae Hyun Yoon</title>
+  <style>
+    /*
+     * Three possible material worlds for taehyunyoon.org:
+     * 1. Laboratory optical bench — anodized slate gray, millimeter grid, monospace coordinates.
+     * 2. Quiet study reading room — dark walnut wood, brass desk lamp glow, heavy paper.
+     * 3. Archival research monograph — deep mineral ink blue cover band, warm cotton-rag pages,
+     *    fine editorial hairline rules, classic bookish serif titles paired with crisp sans body.
+     *
+     * Chosen: #3 Archival research monograph.
+     * Ground is warm cotton-rag (#F6F4EE) in light mode and night-ink (#0E1924) in dark mode;
+     * masthead is deep mineral blue (#16324F). Sections flow as three clear pillars:
+     * Yoon (Myself) / Yoon Lab (Teaching & Research) / Yoon Idea Lab (Business).
+     */
+
+    :root {
+      --ink-blue: #16324F;
+      --ink-blue-soft: #254B73;
+      --paper: #F6F4EE;
+      --paper-raised: #FDFCF9;
+      --text: #1A222B;
+      --text-muted: #52606D;
+      --rule: #D6D1C6;
+      --accent: #8F4A2D;
+      --on-cover: #F6F4EE;
+      --on-cover-muted: #C9D6E3;
+      --font-display: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-mono: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink-blue: #102336;
+        --ink-blue-soft: #3B6D9E;
+        --paper: #0E1924;
+        --paper-raised: #142333;
+        --text: #EEF1F4;
+        --text-muted: #A9B8C7;
+        --rule: #2A3C4E;
+        --accent: #E2A282;
+        --on-cover: #F6F4EE;
+        --on-cover-muted: #B6C7D8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Monograph Cover Masthead */
+    .masthead {
+      background: var(--ink-blue);
+      color: var(--on-cover);
+      padding: 20px 20px 30px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .masthead-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .wordmark {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--on-cover);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .wordmark-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #E2A282;
+      display: inline-block;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--on-cover-muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 36px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--on-cover);
+      color: #16324F;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: end;
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(30px, 6.2vw, 44px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-sub {
+      margin: 10px 0 0;
+      font-size: 16px;
+      line-height: 1.55;
+      color: var(--on-cover-muted);
+      max-width: 52ch;
+    }
+
+    .hero-motif {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--on-cover-muted);
+    }
+
+    .hero-motif svg {
+      flex-shrink: 0;
+    }
+
+    /* Navigation Tabs */
+    .nav-wrap {
+      background: var(--paper-raised);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 12px;
+      gap: 4px;
+    }
+
+    .nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      appearance: none;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 14px 14px 12px;
+      min-height: 48px;
+      cursor: pointer;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-btn[aria-selected="true"] {
+      color: var(--ink-blue);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .nav-btn[aria-selected="true"] {
+        color: var(--text);
+      }
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px calc(48px + env(safe-area-inset-bottom));
+    }
+
+    .section {
+      display: block;
+      margin-bottom: 40px;
+    }
+
+    .section[hidden] {
+      display: none;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 3.8vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .sub-heading {
+      margin: 34px 0 12px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    .lead {
+      font-size: 16.5px;
+      line-height: 1.72;
+      margin: 0 0 22px;
+      max-width: 66ch;
+    }
+
+    /* Facts table */
+    .facts {
+      border-top: 1px solid var(--rule);
+    }
+
+    .fact-row {
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--rule);
+      align-items: baseline;
+    }
+
+    .fact-label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .fact-value {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* Inline Link Strip */
+    .link-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 20px 0 6px;
+    }
+
+    .link-pill {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 8px 14px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: var(--paper-raised);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .link-pill:active {
+      opacity: 0.72;
+    }
+
+    /* Expandable Entries */
+    .entry-list {
+      border-top: 1px solid var(--rule);
+    }
+
+    .entry-item {
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .entry-trigger {
+      width: 100%;
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      text-align: left;
+      padding: 16px 4px;
+      min-height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+    }
+
+    .entry-trigger:active {
+      opacity: 0.72;
+    }
+
+    .entry-head {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .entry-title {
+      font-size: 16.5px;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    .entry-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .entry-plus {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+
+    .entry-trigger[aria-expanded="true"] .entry-plus {
+      transform: rotate(45deg);
+    }
+
+    .entry-body {
+      padding: 0 4px 16px;
+      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.68;
+      max-width: 68ch;
+    }
+
+    .entry-body p {
+      margin: 0 0 8px;
+    }
+
+    .entry-body p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Paper rows */
+    .paper-row {
+      display: block;
+      padding: 15px 4px;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+    }
+
+    .paper-row:active {
+      opacity: 0.72;
+    }
+
+    .paper-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .paper-meta {
+      margin-top: 4px;
+      font-size: 13.5px;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+    }
+
+    /* Panels */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      padding: 20px;
+      border-radius: 6px;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .panel p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .stat-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px 18px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-desc {
+      font-size: 15px;
+      color: var(--text);
+    }
+
+    /* Contact Rows */
+    .contact-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .contact-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .contact-kind {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .contact-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      word-break: break-all;
+      user-select: text;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--ink-blue);
+      color: var(--on-cover);
+      border: 1px solid var(--ink-blue);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      padding: 12px 20px;
+      min-height: 46px;
+      border-radius: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .btn-primary {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #111A24;
+      }
+    }
+
+    .cta-bar {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    @media (min-width: 720px) {
+      .masthead {
+        padding: 28px 32px 40px;
+      }
+      .nav-inner {
+        padding: 0 20px;
+      }
+      main {
+        padding: 36px 32px calc(64px + env(safe-area-inset-bottom));
+      }
+      .hero-grid {
+        grid-template-columns: 1.45fr 1fr;
+      }
+      .split-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .fact-row {
+        grid-template-columns: 170px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="top-bar">
+        <a class="wordmark" href="#top"><span class="wordmark-dot"></span>taehyunyoon.org</a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="true">KO</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-name" data-ko="윤태현" data-en="Tae Hyun Yoon">윤태현</h1>
+          <p class="hero-sub"
+             data-ko="한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표. 연구와 교육, 과학 기술 기반의 협업, 그리고 일상의 기록."
+             data-en="Professor of Chemistry, Hanyang University · Founder &amp; CEO, Yoon Idea Lab. Research, teaching, ventures, and notes.">
+            한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표. 연구와 교육, 과학 기술 기반의 협업, 그리고 일상의 기록.
+          </p>
+        </div>
+
+        <div class="hero-motif">
+          <svg width="44" height="44" viewBox="0 0 46 46" fill="none" aria-hidden="true">
+            <polygon points="23,4 40,13.5 40,32.5 23,42 6,32.5 6,13.5" stroke="#E2A282" stroke-width="1.5" />
+            <circle cx="23" cy="23" r="4.2" stroke="#F6F4EE" stroke-width="1.4" />
+            <line x1="23" y1="4" x2="23" y2="18.8" stroke="#C9D6E3" stroke-width="1" stroke-dasharray="2 2" />
+            <line x1="40" y1="32.5" x2="26.6" y2="25.1" stroke="#C9D6E3" stroke-width="1" stroke-dasharray="2 2" />
+          </svg>
+          <div>
+            <div style="color: #F6F4EE; font-weight: 600;">Seoul · Hanyang Univ.</div>
+            <div>Yoon · Yoon Lab · Yoon Idea Lab</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap" aria-label="Sections">
+    <div class="nav-inner" role="tablist">
+      <button type="button" class="nav-btn" role="tab" data-tab="yoon" aria-selected="true" data-ko="Yoon (개인)" data-en="Yoon (Myself)">Yoon (개인)</button>
+      <button type="button" class="nav-btn" role="tab" data-tab="lab" aria-selected="false" data-ko="Yoon Lab (교육·연구)" data-en="Yoon Lab (Teaching &amp; Research)">Yoon Lab (교육·연구)</button>
+      <button type="button" class="nav-btn" role="tab" data-tab="idealab" aria-selected="false" data-ko="Yoon Idea Lab (비즈니스)" data-en="Yoon Idea Lab (Business)">Yoon Idea Lab (비즈니스)</button>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 1. YOON (MYSELF) -->
+    <section class="section" data-panel="yoon">
+      <h2 class="section-title" data-ko="Yoon · Myself" data-en="Yoon · Myself">Yoon · Myself</h2>
+      <p class="lead"
+         data-ko="KAIST에서 학사·석사 과정을 마친 뒤 SK 대덕연구원(TRI)과 삼성종합기술원(SAIT)에서 연구원으로 일했고, Stanford University에서 박사 학위와 박사후연구 과정을 거쳐 현재 한양대학교 화학과 교수로 재직 중입니다. 차세대세포분석센터(CNGC)와 S2NANO 연구커뮤니티, (주)윤아이디어랩을 통해 연구와 현장을 잇고 있습니다."
+         data-en="After B.S./M.S. degrees at KAIST and research roles at SK TRI and SAIT, I completed my Ph.D. and postdoctoral studies at Stanford University. I am now Professor of Chemistry at Hanyang University, directing CNGC, leading S2NANO, and serving as Founder &amp; CEO of Yoon Idea Lab.">
+        KAIST에서 학사·석사 과정을 마친 뒤 SK 대덕연구원(TRI)과 삼성종합기술원(SAIT)에서 연구원으로 일했고, Stanford University에서 박사 학위와 박사후연구 과정을 거쳐 현재 한양대학교 화학과 교수로 재직 중입니다. 차세대세포분석센터(CNGC)와 S2NANO 연구커뮤니티, (주)윤아이디어랩을 통해 연구와 현장을 잇고 있습니다.
+      </p>
+
+      <div class="facts">
+        <div class="fact-row">
+          <div class="fact-label" data-ko="이름" data-en="Name">이름</div>
+          <div class="fact-value" data-ko="윤태현 (Tae Hyun Yoon, Ph.D.)" data-en="Tae Hyun Yoon, Ph.D. (윤태현)">윤태현 (Tae Hyun Yoon, Ph.D.)</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label" data-ko="현직" data-en="Positions">현직</div>
+          <div class="fact-value" data-ko="한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표" data-en="Professor, Dept. of Chemistry, Hanyang Univ. · CEO, Yoon Idea Lab">한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label" data-ko="학력" data-en="Education">학력</div>
+          <div class="fact-value" data-ko="KAIST 학·석사 · Stanford University 박사 / 박사후연구원" data-en="B.S./M.S. KAIST · Ph.D./Postdoc Stanford University">KAIST 학·석사 · Stanford University 박사 / 박사후연구원</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label" data-ko="리더십" data-en="Leadership">리더십</div>
+          <div class="fact-value" data-ko="CNGC 센터장 · S2NANO 리드 · ISO/TC 229 WG 5 참여" data-en="Director, CNGC · Lead, S2NANO · ISO/TC 229 WG 5">CNGC 센터장 · S2NANO 리드 · ISO/TC 229 WG 5 참여</div>
+        </div>
+        <div class="fact-row">
+          <div class="fact-label" data-ko="이메일" data-en="Email">이메일</div>
+          <div class="fact-value" style="font-family: var(--font-mono); user-select: text;">taeyoon@hanyang.ac.kr</div>
+        </div>
+      </div>
+
+      <div class="link-strip">
+        <a class="link-pill" href="https://ylab.hanyang.ac.kr">ylab.hanyang.ac.kr ↗</a>
+        <a class="link-pill" href="https://www.yoonidealab.com">yoonidealab.com ↗</a>
+        <a class="link-pill" href="https://scholar.google.com/citations?hl=ko&amp;user=2Ql1yTUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate">Google Scholar ↗</a>
+        <a class="link-pill" href="https://www.linkedin.com/in/tae-hyun-yoon-70b3b73a/">LinkedIn ↗</a>
+      </div>
+
+      <h3 class="sub-heading" data-ko="노트 &amp; 기록" data-en="Notes &amp; Archive">노트 &amp; 기록</h3>
+      <div class="entry-list">
+        <div class="entry-item" style="padding: 16px 4px;">
+          <div class="entry-title" data-ko="개인 에세이 · 사진 · 메모 아카이브" data-en="Personal essays, photographs &amp; notes">개인 에세이 · 사진 · 메모 아카이브</div>
+          <div class="entry-meta" style="margin-top: 4px;" data-ko="taehyunyoon.org에 순차적으로 기록될 공간입니다." data-en="Upcoming personal entries on taehyunyoon.org.">taehyunyoon.org에 순차적으로 기록될 공간입니다.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. YOON LAB (TEACHING & RESEARCH) -->
+    <section class="section" data-panel="lab" hidden>
+      <h2 class="section-title" data-ko="Yoon Lab · Teaching &amp; Research" data-en="Yoon Lab · Teaching &amp; Research">Yoon Lab · Teaching &amp; Research</h2>
+      <p class="lead"
+         data-ko="한양대학교 자연과학대학 화학과 Yoon Lab은 단일세포·세포밖소포체(EV)·나노입자 분석 기술 개발과 고급 데이터 분석 기반의 임상 진단·독성 평가 모델 구축에 집중하고 있습니다."
+         data-en="Yoon Lab @ HYU develops novel analytical techniques for cells, extracellular vesicles, and nanoparticles, paired with advanced data analysis for clinical diagnostics and toxicity assessment.">
+        한양대학교 자연과학대학 화학과 Yoon Lab은 단일세포·세포밖소포체(EV)·나노입자 분석 기술 개발과 고급 데이터 분석 기반의 임상 진단·독성 평가 모델 구축에 집중하고 있습니다.
+      </p>
+
+      <div class="entry-list">
+        <div class="entry-item">
+          <button type="button" class="entry-trigger" aria-expanded="true">
+            <div class="entry-head">
+              <div class="entry-title" data-ko="단일세포 · EV · 나노입자 정밀 분석" data-en="Single-Cell, EV &amp; Nanoparticle Analysis">단일세포 · EV · 나노입자 정밀 분석</div>
+              <div class="entry-meta">spICP-MS · Mass Cytometry · Fl-NTA</div>
+            </div>
+            <span class="entry-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body">
+            <p data-ko="단일입자 ICP-MS(spICP-MS), 단일세포 단백체 분석을 위한 질량기반 유세포분석(Mass Cytometry), 형광 기반 나노입자추적분석(Fl-NTA)을 개발·응용해 생체 세포와 나노입자 간 상호작용을 측정합니다."
+               data-en="Developing and applying single particle ICP-MS, mass cytometry for single-cell proteomics, and fluorescence-based NTA to measure cells, EVs, nanoparticles, and their interactions.">
+              단일입자 ICP-MS(spICP-MS), 단일세포 단백체 분석을 위한 질량기반 유세포분석(Mass Cytometry), 형광 기반 나노입자추적분석(Fl-NTA)을 개발·응용해 생체 세포와 나노입자 간 상호작용을 측정합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <button type="button" class="entry-trigger" aria-expanded="false">
+            <div class="entry-head">
+              <div class="entry-title" data-ko="데이터 기반 임상 진단 · 독성 평가 모델" data-en="Data-Driven Diagnostics &amp; Toxicity Models">데이터 기반 임상 진단 · 독성 평가 모델</div>
+              <div class="entry-meta">High-Dimensional Profiling · Modeling</div>
+            </div>
+            <span class="entry-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" hidden>
+            <p data-ko="고차원 분석 데이터를 기반으로 임상 진단과 나노물질 독성 평가를 위한 예측 모델을 구축합니다."
+               data-en="Applying advanced data analysis to high-dimensional measurements to build models for clinical diagnostics and toxicity assessment.">
+              고차원 분석 데이터를 기반으로 임상 진단과 나노물질 독성 평가를 위한 예측 모델을 구축합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="entry-item">
+          <button type="button" class="entry-trigger" aria-expanded="false">
+            <div class="entry-head">
+              <div class="entry-title" data-ko="국제 공동연구 및 표준화 활동" data-en="EU Consortia &amp; ISO Standardization">국제 공동연구 및 표준화 활동</div>
+              <div class="entry-meta">Horizon Europe · H2020 · ISO/TC 229 WG 5</div>
+            </div>
+            <span class="entry-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="entry-body" hidden>
+            <p data-ko="현재 EU Horizon Europe 컨소시엄(CHIASMA, INSIGHT) 및 국내 나노안전·바이오메디컬 과제에 참여 중이며, 기존 H2020 과제(ACEnano, NanoSolveIT, CompSafeNano, Gov4Nano, SABYDOMA)를 수행했습니다. ISO/TC 229 WG 5에서 형광 기반 NTA 신규 작업항목도 제안했습니다."
+               data-en="Active in EU Horizon Europe (CHIASMA, INSIGHT) and prior H2020 projects (ACEnano, NanoSolveIT, CompSafeNano, Gov4Nano, SABYDOMA), plus ISO/TC 229 WG 5 standardization on fluorescence-based NTA.">
+              현재 EU Horizon Europe 컨소시엄(CHIASMA, INSIGHT) 및 국내 나노안전·바이오메디컬 과제에 참여 중이며, 기존 H2020 과제(ACEnano, NanoSolveIT, CompSafeNano, Gov4Nano, SABYDOMA)를 수행했습니다. ISO/TC 229 WG 5에서 형광 기반 NTA 신규 작업항목도 제안했습니다.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading" data-ko="최근 대표 논문" data-en="Selected Recent Publications">최근 대표 논문</h3>
+      <div class="entry-list">
+        <a class="paper-row" href="https://doi.org/10.1016/j.ymeth.2026.07.006">
+          <div class="paper-title">Establishing a Standard Workflow for Fluorescence-Based Nanoparticle Tracking Analysis for the Reliable Quantification of Extracellular Vesicles</div>
+          <div class="paper-meta">Han Y. et al. · Methods 2026, 254, 147–158 ↗</div>
+        </a>
+        <a class="paper-row" href="https://doi.org/10.1021/acs.analchem.5c02801">
+          <div class="paper-title">sEV-ICP-TOF-MS for Multiparametric Single-EV Analysis via Nanoparticle-Conjugated Antibodies and Isotope Ratio Filtering</div>
+          <div class="paper-meta">Kim M. et al. · Anal. Chem. 2025, 97, 20164–20172 ↗</div>
+        </a>
+        <a class="paper-row" href="https://doi.org/10.1002/jex2.70072">
+          <div class="paper-title">Quantum Dot-Based Immunolabelling of Extracellular Vesicles and Detection Using Fluorescence-Based Nanoparticle Tracking Analysis</div>
+          <div class="paper-meta">Ha E.Y. et al. · J. Extracell. Biol. 2025, 4, e70072 ↗</div>
+        </a>
+      </div>
+
+      <div class="link-strip">
+        <a class="link-pill" href="https://ylab.hanyang.ac.kr" data-ko="Yoon Lab 전체 보기 ↗" data-en="Visit ylab.hanyang.ac.kr ↗">Yoon Lab 전체 보기 ↗</a>
+        <a class="link-pill" href="https://scholar.google.com/citations?hl=ko&amp;user=2Ql1yTUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" data-ko="Google Scholar 전체 논문 ↗" data-en="Full list on Scholar ↗">Google Scholar 전체 논문 ↗</a>
+      </div>
+
+      <div class="contact-row" style="margin-top: 16px;">
+        <div class="contact-info">
+          <span class="contact-kind" data-ko="연구실 위치" data-en="Lab Address">연구실 위치</span>
+          <span class="contact-val" style="font-family: var(--font-body);"
+                data-ko="서울특별시 성동구 왕십리로 222 한양대학교 자연과학관 623호 (04763)"
+                data-en="Room 623, College of Natural Sciences, Hanyang University, Seoul 04763">
+            서울특별시 성동구 왕십리로 222 한양대학교 자연과학관 623호 (04763)
+          </span>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-info">
+          <span class="contact-kind" data-ko="이메일 / 전화" data-en="Email / Phone">이메일 / 전화</span>
+          <span class="contact-val">taeyoon@hanyang.ac.kr · <a href="tel:+82222200940" style="text-decoration: underline;">+82-2-2220-0940</a></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. YOON IDEA LAB (BUSINESS) -->
+    <section class="section" data-panel="idealab" hidden>
+      <h2 class="section-title" data-ko="Yoon Idea Lab · Business" data-en="Yoon Idea Lab · Business">Yoon Idea Lab · Business</h2>
+      <p class="lead"
+         data-ko="Innovate with Science — 한양대학교 창업기업 (주)윤아이디어랩은 엑소좀·면역 분석 역량과 호라이즌 유럽 과제 경험을 바탕으로 연구자·대학병원·바이오 기업을 지원합니다."
+         data-en="Innovate with Science — An entrepreneurial lab of Hanyang University supporting researchers, hospitals, and biotech partners with exosome/immune analytics and Horizon Europe consulting.">
+        Innovate with Science — 한양대학교 창업기업 (주)윤아이디어랩은 엑소좀·면역 분석 역량과 호라이즌 유럽 과제 경험을 바탕으로 연구자·대학병원·바이오 기업을 지원합니다.
+      </p>
+
+      <div class="stat-banner">
+        <span class="stat-num">50+</span>
+        <span class="stat-desc" data-ko="대학병원 · 연구기관 · 바이오 기업과 함께 연구를 수행해 왔습니다." data-en="Hospitals, research institutes, and biotech companies collaborated.">대학병원 · 연구기관 · 바이오 기업과 함께 연구를 수행해 왔습니다.</span>
+      </div>
+
+      <div class="split-grid">
+        <div class="panel">
+          <h3 data-ko="엑소좀 분석 서비스" data-en="Exosome Analysis (EV-NTA)">엑소좀 분석 서비스</h3>
+          <p data-ko="세포밖소포체·엑소좀 품질관리에 필수적인 크기, 크기분포, 입자수 농도 정보를 나노입자추적분석(EV-NTA-Sc/Fl)으로 제공합니다."
+             data-en="Quality control profiling for EVs and exosomes—size, size distribution, and particle concentration via EV-NTA-Sc/Fl.">
+            세포밖소포체·엑소좀 품질관리에 필수적인 크기, 크기분포, 입자수 농도 정보를 나노입자추적분석(EV-NTA-Sc/Fl)으로 제공합니다.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3 data-ko="면역 분석 서비스" data-en="Immune Profiling (CyTOF)">면역 분석 서비스</h3>
+          <p data-ko="란탄계 금속 다중표지 기반 세포당 30–50차원 단일세포 질량기반 유세포분석(Mass Cytometry) 데이터 생산 및 심층면역 프로파일링을 지원합니다."
+             data-en="30–50 parameter single-cell mass cytometry using lanthanide-conjugated antibodies for deep immune profiling.">
+            란탄계 금속 다중표지 기반 세포당 30–50차원 단일세포 질량기반 유세포분석(Mass Cytometry) 데이터 생산 및 심층면역 프로파일링을 지원합니다.
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3 data-ko="호라이즌 유럽 컨설팅" data-en="Horizon Europe Consulting">호라이즌 유럽 컨설팅</h3>
+          <p data-ko="Horizon 2020 및 Horizon Europe 과제 수행 경험을 바탕으로 전문 교육·컨설팅 서비스를 제공합니다."
+             data-en="Specialized training and consulting grounded in direct Horizon 2020 &amp; Horizon Europe consortium experience.">
+            Horizon 2020 및 Horizon Europe 과제 수행 경험을 바탕으로 전문 교육·컨설팅 서비스를 제공합니다.
+          </p>
+        </div>
+      </div>
+
+      <div class="link-strip">
+        <a class="link-pill" href="https://www.yoonidealab.com" data-ko="윤아이디어랩 홈페이지 ↗" data-en="Visit yoonidealab.com ↗">윤아이디어랩 홈페이지 ↗</a>
+        <a class="link-pill" href="https://www.horizoneurope.kr" data-ko="horizoneurope.kr ↗" data-en="horizoneurope.kr ↗">horizoneurope.kr ↗</a>
+      </div>
+
+      <div class="contact-row" style="margin-top: 16px;">
+        <div class="contact-info">
+          <span class="contact-kind" data-ko="협업·컨설팅 문의" data-en="Business Inquiry">협업·컨설팅 문의</span>
+          <span class="contact-val">yoon@yoonidealab.com · <a href="tel:+82222204594" style="text-decoration: underline;">+82-2-2220-4594</a></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2026 Tae Hyun Yoon</span>
+      <span style="font-family: var(--font-mono);">taehyunyoon.org</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const LANG_KEY = "yoon_life_lang";
+      const TAB_KEY = "yoon_life_tab";
+
+      function applyLang(lang) {
+        document.documentElement.lang = lang;
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+        document.querySelectorAll("[data-ko][data-en]").forEach((el) => {
+          el.textContent = lang === "en" ? el.dataset.en : el.dataset.ko;
+        });
+      }
+
+      function applyTab(tabName) {
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.setAttribute("aria-selected", String(btn.dataset.tab === tabName));
+        });
+        document.querySelectorAll("[data-panel]").forEach((panel) => {
+          panel.hidden = panel.dataset.panel !== tabName;
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.lang;
+          applyLang(lang);
+          try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        });
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.tab;
+          applyTab(tab);
+          try { sessionStorage.setItem(TAB_KEY, tab); } catch (e) {}
+        });
+      });
+
+      document.querySelectorAll(".entry-trigger").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const expanded = btn.getAttribute("aria-expanded") === "true";
+          btn.setAttribute("aria-expanded", String(!expanded));
+          const body = btn.parentElement.querySelector(".entry-body");
+          if (body) body.hidden = expanded;
+        });
+      });
+
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === "en" || savedLang === "ko") applyLang(savedLang);
+        const savedTab = sessionStorage.getItem(TAB_KEY);
+        if (savedTab && ["yoon", "lab", "idealab"].includes(savedTab)) applyTab(savedTab);
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>

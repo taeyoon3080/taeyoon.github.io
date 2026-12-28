@@ -323,11 +323,17 @@
 
     /* Expandable Entries */
     .entry-list {
-      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      border-top: 0;
     }
 
     .entry-item {
-      border-bottom: 1px solid var(--rule);
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      padding: 0 20px;
     }
 
     .entry-trigger {
@@ -337,7 +343,7 @@
       background: transparent;
       color: var(--text);
       text-align: left;
-      padding: 16px 4px;
+      padding: 18px 0;
       min-height: 56px;
       display: flex;
       align-items: center;
@@ -381,7 +387,7 @@
     }
 
     .entry-body {
-      padding: 0 4px 16px;
+      padding: 0 0 20px;
       color: var(--text-muted);
       font-size: 15px;
       line-height: 1.68;
@@ -712,7 +718,7 @@
 
       <h3 class="sub-heading" data-ko="노트 &amp; 기록" data-en="Notes &amp; Archive">노트 &amp; 기록</h3>
       <div class="entry-list">
-        <div class="entry-item" style="padding: 16px 4px;">
+        <div class="entry-item" style="padding: 18px 20px;">
           <div class="entry-title" data-ko="개인 에세이 · 사진 · 메모 아카이브" data-en="Personal essays, photographs &amp; notes">개인 에세이 · 사진 · 메모 아카이브</div>
           <div class="entry-meta" style="margin-top: 4px;" data-ko="taehyunyoon.org에 순차적으로 기록될 공간입니다." data-en="Upcoming personal entries on taehyunyoon.org.">taehyunyoon.org에 순차적으로 기록될 공간입니다.</div>
         </div>
@@ -815,11 +821,11 @@
 
       <h3 class="sub-heading" data-ko="강의" data-en="Teaching">Teaching</h3>
       <div class="entry-list">
-        <div class="entry-item" style="padding: 16px 4px;">
+        <div class="entry-item" style="padding: 18px 20px;">
           <div class="entry-title" data-ko="분석화학 (Analytical Chemistry)" data-en="Analytical Chemistry">Analytical Chemistry</div>
           <div class="entry-meta" style="margin-top: 4px;" data-ko="한양대학교 자연과학대학 화학과" data-en="Department of Chemistry, Hanyang University">Department of Chemistry, Hanyang University</div>
         </div>
-        <div class="entry-item" style="padding: 16px 4px;">
+        <div class="entry-item" style="padding: 18px 20px;">
           <div class="entry-title" data-ko="기기분석 (Instrumental Analysis)" data-en="Instrumental Analysis">Instrumental Analysis</div>
           <div class="entry-meta" style="margin-top: 4px;" data-ko="한양대학교 자연과학대학 화학과" data-en="Department of Chemistry, Hanyang University">Department of Chemistry, Hanyang University</div>
         </div>

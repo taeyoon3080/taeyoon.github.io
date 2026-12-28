@@ -69,6 +69,16 @@
       color: inherit;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
     /* Monograph Cover Masthead */
     .masthead {
       background: var(--ink-blue);
@@ -471,6 +481,71 @@
       line-height: 1.65;
     }
 
+    /* Summary jump cards (same box pattern as .panel) */
+    .summary-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin: 4px 0 2px;
+    }
+
+    .panel-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .panel-btn-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .panel-btn-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .panel-btn-arrow {
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 1;
+      color: var(--accent);
+      flex-shrink: 0;
+      transition: transform 0.15s ease;
+    }
+
+    .panel-btn-desc {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .panel-btn:hover,
+    .panel-btn:focus-visible {
+      border-color: var(--accent);
+      background: var(--paper);
+    }
+
+    .panel-btn:hover .panel-btn-arrow,
+    .panel-btn:focus-visible .panel-btn-arrow {
+      transform: translateY(2px);
+    }
+
+    .panel-btn:active {
+      opacity: 0.72;
+    }
+
+    .sub-heading[id] {
+      scroll-margin-top: 72px;
+    }
+
     .stat-banner {
       display: flex;
       flex-wrap: wrap;
@@ -590,6 +665,9 @@
       .split-grid {
         grid-template-columns: repeat(3, 1fr);
       }
+      .summary-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
       .fact-row {
         grid-template-columns: 170px 1fr;
       }
@@ -681,7 +759,24 @@
         <a class="link-pill" href="https://www.linkedin.com/in/tae-hyun-yoon-70b3b73a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
       </div>
 
-      <h3 class="sub-heading" data-ko="주요 활동" data-en="Activities &amp; Service">Activities &amp; Service</h3>
+      <div class="summary-cards">
+        <a class="panel panel-btn" href="#yoon-activities">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="주요 활동" data-en="Activities &amp; Service">Activities &amp; Service</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="EU 공동연구 컨소시엄 및 ISO/TC 229 WG 5 표준화 활동" data-en="EU Horizon Europe / H2020 consortia and ISO/TC 229 WG 5 standardization.">EU Horizon Europe / H2020 consortia and ISO/TC 229 WG 5 standardization.</span>
+        </a>
+        <a class="panel panel-btn" href="#yoon-notes">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="노트 &amp; 기록" data-en="Notes &amp; Archive">Notes &amp; Archive</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="개인 에세이 · 사진 · 메모 아카이브" data-en="Personal essays, photographs, and notes on taehyunyoon.org.">Personal essays, photographs, and notes on taehyunyoon.org.</span>
+        </a>
+      </div>
+
+      <h3 class="sub-heading" id="yoon-activities" data-ko="주요 활동" data-en="Activities &amp; Service">Activities &amp; Service</h3>
       <div class="entry-list">
         <div class="entry-item">
           <button type="button" class="entry-trigger" aria-expanded="false">
@@ -716,7 +811,7 @@
         </div>
       </div>
 
-      <h3 class="sub-heading" data-ko="노트 &amp; 기록" data-en="Notes &amp; Archive">노트 &amp; 기록</h3>
+      <h3 class="sub-heading" id="yoon-notes" data-ko="노트 &amp; 기록" data-en="Notes &amp; Archive">노트 &amp; 기록</h3>
       <div class="entry-list">
         <div class="entry-item" style="padding: 18px 20px;">
           <div class="entry-title" data-ko="개인 에세이 · 사진 · 메모 아카이브" data-en="Personal essays, photographs &amp; notes">개인 에세이 · 사진 · 메모 아카이브</div>
@@ -727,14 +822,31 @@
 
     <!-- 2. YOON LAB (RESEARCH & TEACHING) -->
     <section class="section" data-panel="lab" hidden>
-      <h2 class="section-title" data-ko="Yoon Lab" data-en="Yoon Lab">Yoon Lab</h2>
+      <h2 class="section-title" data-ko="Yoon Lab · Teaching &amp; Research" data-en="Yoon Lab · Teaching &amp; Research">Yoon Lab · Teaching &amp; Research</h2>
       <p class="lead"
          data-ko="한양대학교 자연과학대학 화학과 Yoon Lab은 단일세포·세포밖소포체(EV)·나노입자 분석 기술 개발과 고급 데이터 분석 기반의 임상 진단·독성 평가 모델 구축에 집중하고 있습니다."
          data-en="Yoon Lab @ HYU develops novel analytical techniques for cells, extracellular vesicles, and nanoparticles, paired with advanced data analysis for clinical diagnostics and toxicity assessment.">
         한양대학교 자연과학대학 화학과 Yoon Lab은 단일세포·세포밖소포체(EV)·나노입자 분석 기술 개발과 고급 데이터 분석 기반의 임상 진단·독성 평가 모델 구축에 집중하고 있습니다.
       </p>
 
-      <h3 class="sub-heading" data-ko="연구" data-en="Research">Research</h3>
+      <div class="summary-cards">
+        <a class="panel panel-btn" href="#lab-research">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="연구" data-en="Research">Research</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="단일 나노입자·LNP·EV·세포 분석, 데이터 기반 모델 및 우주생물학" data-en="Single-entity characterization, data-driven models, and astrobiology.">Single-entity characterization, data-driven models, and astrobiology.</span>
+        </a>
+        <a class="panel panel-btn" href="#lab-teaching">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="강의" data-en="Teaching">Teaching</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="한양대학교 화학과 분석화학 · 기기분석 강의" data-en="Analytical Chemistry and Instrumental Analysis at Hanyang University.">Analytical Chemistry and Instrumental Analysis at Hanyang University.</span>
+        </a>
+      </div>
+
+      <h3 class="sub-heading" id="lab-research" data-ko="연구" data-en="Research">Research</h3>
       <div class="entry-list">
         <div class="entry-item">
           <button type="button" class="entry-trigger" aria-expanded="true">
@@ -819,7 +931,7 @@
         </div>
       </div>
 
-      <h3 class="sub-heading" data-ko="강의" data-en="Teaching">Teaching</h3>
+      <h3 class="sub-heading" id="lab-teaching" data-ko="강의" data-en="Teaching">Teaching</h3>
       <div class="entry-list">
         <div class="entry-item" style="padding: 18px 20px;">
           <div class="entry-title" data-ko="분석화학 (Analytical Chemistry)" data-en="Analytical Chemistry">Analytical Chemistry</div>

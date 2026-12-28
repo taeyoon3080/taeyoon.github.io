@@ -305,6 +305,23 @@
       color: var(--text);
     }
 
+    .entry-item .facts {
+      border-top: 0;
+    }
+
+    .entry-item .facts .fact-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+
+    .entry-item .link-strip {
+      margin: 14px 0 0;
+    }
+
+    .entry-item .link-pill {
+      background: var(--paper);
+    }
+
     /* Inline Link Strip */
     .link-strip {
       display: flex;
@@ -729,34 +746,95 @@
         KAIST에서 학사·석사 과정을 마친 뒤 SK 대덕연구원(TRI)과 삼성종합기술원(SAIT)에서 연구원으로 일했고, Stanford University에서 박사 학위와 박사후연구 과정을 거쳐 현재 한양대학교 화학과 교수로 재직 중입니다. 차세대세포분석센터(CNGC)와 S2NANO 연구커뮤니티, (주)윤아이디어랩을 통해 연구와 현장을 잇고 있습니다.
       </p>
 
-      <div class="facts">
-        <div class="fact-row">
-          <div class="fact-label" data-ko="이름" data-en="Name">이름</div>
-          <div class="fact-value" data-ko="윤태현 (Tae Hyun Yoon, Ph.D.)" data-en="Tae Hyun Yoon, Ph.D. (윤태현)">윤태현 (Tae Hyun Yoon, Ph.D.)</div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label" data-ko="현직" data-en="Positions">현직</div>
-          <div class="fact-value" data-ko="한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표" data-en="Professor, Dept. of Chemistry, Hanyang Univ. · CEO, Yoon Idea Lab">한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표</div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label" data-ko="학력" data-en="Education">학력</div>
-          <div class="fact-value" data-ko="KAIST 학·석사 · Stanford University 박사 / 박사후연구원" data-en="B.S./M.S. KAIST · Ph.D./Postdoc Stanford University">KAIST 학·석사 · Stanford University 박사 / 박사후연구원</div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label" data-ko="리더십" data-en="Leadership">리더십</div>
-          <div class="fact-value" data-ko="CNGC 센터장 · S2NANO 리드 · ISO/TC 229 WG 5 참여" data-en="Director, CNGC · Lead, S2NANO · ISO/TC 229 WG 5">CNGC 센터장 · S2NANO 리드 · ISO/TC 229 WG 5 참여</div>
-        </div>
-        <div class="fact-row">
-          <div class="fact-label" data-ko="이메일" data-en="Email">이메일</div>
-          <div class="fact-value" style="font-family: var(--font-mono); user-select: text;">taeyoon@hanyang.ac.kr</div>
+      <div class="summary-cards">
+        <a class="panel panel-btn" href="#yoon-path">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="걸어온 길" data-en="Along the Path">걸어온 길</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="학력, 연구 경력, 리더십 및 주요 링크" data-en="Education, research journey, leadership, and links.">학력, 연구 경력, 리더십 및 주요 링크</span>
+        </a>
+        <a class="panel panel-btn" href="#yoon-islands">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="바다와 섬" data-en="Sea &amp; Islands">바다와 섬</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="바다와 섬을 사랑하는 개인적인 관심사와 기록" data-en="Notes and photographs from an island lover drawn to the sea.">바다와 섬을 사랑하는 개인적인 관심사와 기록</span>
+        </a>
+        <a class="panel panel-btn" href="#yoon-life">
+          <span class="panel-btn-head">
+            <span class="panel-btn-title" data-ko="지구 밖의 생명" data-en="Life Beyond Earth">지구 밖의 생명</span>
+            <span class="panel-btn-arrow" aria-hidden="true">↓</span>
+          </span>
+          <span class="panel-btn-desc" data-ko="생명의 기원과 외계 생명, 우주생물학에 대한 오랜 관심" data-en="Enduring curiosity about the origin of life and astrobiology.">생명의 기원과 외계 생명, 우주생물학에 대한 오랜 관심</span>
+        </a>
+      </div>
+
+      <h3 class="sub-heading" id="yoon-path" data-ko="걸어온 길" data-en="Along the Path">걸어온 길</h3>
+      <div class="entry-list">
+        <div class="entry-item" style="padding: 18px 20px;">
+          <div class="facts">
+            <div class="fact-row">
+              <div class="fact-label" data-ko="이름" data-en="Name">이름</div>
+              <div class="fact-value" data-ko="윤태현 (Tae Hyun Yoon, Ph.D.)" data-en="Tae Hyun Yoon, Ph.D. (윤태현)">윤태현 (Tae Hyun Yoon, Ph.D.)</div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-label" data-ko="현직" data-en="Positions">현직</div>
+              <div class="fact-value" data-ko="한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표" data-en="Professor, Dept. of Chemistry, Hanyang Univ. · CEO, Yoon Idea Lab">한양대학교 자연과학대학 화학과 교수 · (주)윤아이디어랩 대표</div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-label" data-ko="학력" data-en="Education">학력</div>
+              <div class="fact-value" data-ko="KAIST 학·석사 · Stanford University 박사 / 박사후연구원" data-en="B.S./M.S. KAIST · Ph.D./Postdoc Stanford University">KAIST 학·석사 · Stanford University 박사 / 박사후연구원</div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-label" data-ko="리더십" data-en="Leadership">리더십</div>
+              <div class="fact-value" data-ko="CNGC 센터장 · S2NANO 리드 · ISO/TC 229 WG 5 참여" data-en="Director, CNGC · Lead, S2NANO · ISO/TC 229 WG 5">CNGC 센터장 · S2NANO 리드 · ISO/TC 229 WG 5 참여</div>
+            </div>
+            <div class="fact-row">
+              <div class="fact-label" data-ko="이메일" data-en="Email">이메일</div>
+              <div class="fact-value" style="font-family: var(--font-mono); user-select: text;">taeyoon@hanyang.ac.kr</div>
+            </div>
+          </div>
+
+          <div class="link-strip">
+            <a class="link-pill" href="https://ylab.hanyang.ac.kr" target="_blank" rel="noopener noreferrer">ylab.hanyang.ac.kr ↗</a>
+            <a class="link-pill" href="https://www.yoonidealab.com" target="_blank" rel="noopener noreferrer">yoonidealab.com ↗</a>
+            <a class="link-pill" href="https://scholar.google.com/citations?hl=ko&amp;user=2Ql1yTUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
+            <a class="link-pill" href="https://www.linkedin.com/in/tae-hyun-yoon-70b3b73a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          </div>
         </div>
       </div>
 
-      <div class="link-strip">
-        <a class="link-pill" href="https://ylab.hanyang.ac.kr" target="_blank" rel="noopener noreferrer">ylab.hanyang.ac.kr ↗</a>
-        <a class="link-pill" href="https://www.yoonidealab.com" target="_blank" rel="noopener noreferrer">yoonidealab.com ↗</a>
-        <a class="link-pill" href="https://scholar.google.com/citations?hl=ko&amp;user=2Ql1yTUAAAAJ&amp;view_op=list_works&amp;sortby=pubdate" target="_blank" rel="noopener noreferrer">Google Scholar ↗</a>
-        <a class="link-pill" href="https://www.linkedin.com/in/tae-hyun-yoon-70b3b73a/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <h3 class="sub-heading" id="yoon-islands" data-ko="바다와 섬" data-en="Sea &amp; Islands">바다와 섬</h3>
+      <div class="entry-list">
+        <div class="entry-item" style="padding: 18px 20px;">
+          <div class="entry-meta">Island Lover · Essays &amp; Photographs</div>
+          <div class="entry-body" style="padding: 10px 0 0;">
+            <p data-ko="바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담을 개인적인 공간입니다."
+               data-en="A personal space for stories, memories, and photographs inspired by the sea and islands.">
+              바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담을 개인적인 공간입니다.
+            </p>
+            <div class="pub-indent">
+              <div class="entry-meta" style="margin: 0;" data-ko="에세이 · 사진 추가 예정" data-en="Personal essays &amp; photographs coming soon.">에세이 · 사진 추가 예정</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="sub-heading" id="yoon-life" data-ko="지구 밖의 생명" data-en="Life Beyond Earth">지구 밖의 생명</h3>
+      <div class="entry-list">
+        <div class="entry-item" style="padding: 18px 20px;">
+          <div class="entry-meta">Origin of Life · Extraterrestrial Life · Astrobiology</div>
+          <div class="entry-body" style="padding: 10px 0 0;">
+            <p data-ko="삼성종합기술원(SAIT) 시절 화성 운석 ALH84001 보고(McKay et al., 1996)에 매료되어 스탠포드 박사 과정과 Gordon Brown Jr. · Karim Benzerara와의 방사광 연X선 분광현미경 연구(Benzerara et al., 2004, 2006)로 이어진 경험처럼, 생명의 기원과 지구 밖 생명에 대한 관심은 늘 마음 한편에 자리해 왔습니다."
+               data-en="From studying the Martian meteorite ALH84001 report (McKay et al., 1996) at SAIT to pursuing a Ph.D. at Stanford and synchrotron soft X-ray spectromicroscopy with Gordon Brown Jr. and Karim Benzerara (Benzerara et al., 2004, 2006), a fascination with the origin of life and extraterrestrial life has remained a quiet thread throughout my journey.">
+              삼성종합기술원(SAIT) 시절 화성 운석 ALH84001 보고(McKay et al., 1996)에 매료되어 스탠포드 박사 과정과 Gordon Brown Jr. · Karim Benzerara와의 방사광 연X선 분광현미경 연구(Benzerara et al., 2004, 2006)로 이어진 경험처럼, 생명의 기원과 지구 밖 생명에 대한 관심은 늘 마음 한편에 자리해 왔습니다.
+            </p>
+            <div class="pub-indent">
+              <div class="entry-meta" style="margin: 0;" data-ko="개인적인 생각과 기록 추가 예정" data-en="Personal reflections coming soon.">개인적인 생각과 기록 추가 예정</div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <h3 class="sub-heading" id="yoon-notes" data-ko="노트 &amp; 기록" data-en="Notes &amp; Archive">노트 &amp; 기록</h3>

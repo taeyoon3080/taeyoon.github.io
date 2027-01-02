@@ -389,6 +389,11 @@
         grid-template-columns: 769fr 1200fr;
         align-items: start;
       }
+
+      /* 3:2 landscape on the left + 1:1 square on the right: 3fr : 2fr gives both the same height */
+      .photo-pair.photo-pair-3x2-square {
+        grid-template-columns: 3fr 2fr;
+      }
     }
 
     .photo-link:hover img {
@@ -630,9 +635,9 @@
         <span class="island-date">2015.01–02</span>
       </header>
       <p class="island-desc"
-         data-ko="카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 4장 · 여행 지도 1장)."
-         data-en="The twin Pitons, Anse Chastanet, Marigot Bay and Gros Islet on the Caribbean island of Saint Lucia — four photographs and a trip map (January–February 2015).">
-        카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 4장 · 여행 지도 1장).
+         data-ko="카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 5장 · 여행 지도 1장)."
+         data-en="The twin Pitons, Anse Chastanet, Marigot Bay and Gros Islet on the Caribbean island of Saint Lucia — five photographs and a trip map (January–February 2015).">
+        카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 5장 · 여행 지도 1장).
       </p>
       <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
 
@@ -682,7 +687,23 @@
           </figcaption>
         </figure>
 
-        <figure class="photo-card photo-centered"
+        <div class="photo-pair photo-pair-3x2-square">
+        <figure class="photo-card"
+                data-cap-ko="2015.01.30 · 카리브해를 마주하고 먹은 파인애플 버거"
+                data-cap-en="2015.01.30 · Pineapple burger overlooking the Caribbean Sea">
+          <a class="photo-link" href="images/islands/st-lucia-2015/02-pineapple-burger.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/02-pineapple-burger.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Grilled pineapple burger with pickled red onions and melted cheese against the blue Caribbean Sea"
+                 data-ko-alt="카리브해 푸른 바다와 요트를 배경으로 한 구운 파인애플·핑크 양파 피클·치즈 버거"
+                 data-en-alt="Grilled pineapple burger with pickled red onions and melted cheese against the blue Caribbean Sea" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+            <span class="photo-text" data-ko="카리브해를 마주하고 먹은 파인애플 버거" data-en="Pineapple burger overlooking the Caribbean Sea">카리브해를 마주하고 먹은 파인애플 버거</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
                 data-cap-ko="2015.02.03 · 야자수 실루엣 너머 황금빛 노을"
                 data-cap-en="2015.02.03 · Golden sunset through palm silhouettes">
           <a class="photo-link" href="images/islands/st-lucia-2015/06-caribbean-sunset.jpg" target="_blank" rel="noopener">
@@ -696,6 +717,7 @@
             <span class="photo-text" data-ko="야자수 실루엣 너머 황금빛 노을" data-en="Golden sunset through palm silhouettes">야자수 실루엣 너머 황금빛 노을</span>
           </figcaption>
         </figure>
+        </div>
 
         <figure class="photo-card wide"
                 data-cap-ko="2015.01–02 · 2015 세인트루시아 여행 지도"

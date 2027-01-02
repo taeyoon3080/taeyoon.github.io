@@ -329,6 +329,23 @@
       object-fit: contain;
     }
 
+    /* 3:2 landscape cards: match the frame to the photo so no dark bars show */
+    .photo-card.photo-3x2:not(.wide) .photo-link {
+      aspect-ratio: 3 / 2;
+    }
+
+    .photo-card.photo-3x2:not(.wide) .photo-link img {
+      object-fit: cover;
+    }
+
+    /* A single square photo centred across the full grid row */
+    .photo-card.photo-centered {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: 100%;
+      max-width: 460px;
+    }
+
     .photo-link:hover img {
       opacity: 0.93;
     }
@@ -568,44 +585,29 @@
         <span class="island-date">2015.01–02</span>
       </header>
       <p class="island-desc"
-         data-ko="카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 6장 · 여행 지도 1장)."
-         data-en="The twin Pitons, Anse Chastanet, Marigot Bay and Gros Islet on the Caribbean island of Saint Lucia — six photographs and a trip map (January–February 2015).">
-        카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 6장 · 여행 지도 1장).
+         data-ko="카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 4장 · 여행 지도 1장)."
+         data-en="The twin Pitons, Anse Chastanet, Marigot Bay and Gros Islet on the Caribbean island of Saint Lucia — four photographs and a trip map (January–February 2015).">
+        카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 4장 · 여행 지도 1장).
       </p>
       <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
 
       <div class="photo-grid">
-        <figure class="photo-card"
-                data-cap-ko="2015.01.30 · 바다 위에서 본 피톤 쌍둥이 화산봉"
-                data-cap-en="2015.01.30 · The Pitons seen from the Caribbean Sea">
+        <figure class="photo-card wide"
+                data-cap-ko="2015.01.30 · 밝은 낮 바다에서 바라본 그로·쁘띠 피톤"
+                data-cap-en="2015.01.30 · Gros &amp; Petit Piton seen from the sea in bright daylight">
           <a class="photo-link" href="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" target="_blank" rel="noopener">
-            <img src="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" width="900" height="1200" loading="lazy" decoding="async"
-                 alt="Twin Pitons volcanic peaks rising from the Caribbean Sea under a cloud-streaked sky"
-                 data-ko-alt="구름 낀 하늘 아래 카리브해 바다 위로 솟은 피톤 쌍둥이 화산봉"
-                 data-en-alt="Twin Pitons volcanic peaks rising from the Caribbean Sea under a cloud-streaked sky" />
+            <img src="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Petit Piton and Gros Piton rising from the Caribbean Sea beneath a bright blue sky with white clouds"
+                 data-ko-alt="밝은 푸른 하늘과 흰 구름 아래 카리브해 바다 위로 나란히 솟은 쁘띠 피톤과 그로 피톤"
+                 data-en-alt="Petit Piton and Gros Piton rising from the Caribbean Sea beneath a bright blue sky with white clouds" />
           </a>
           <figcaption class="photo-caption">
             <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
-            <span class="photo-text" data-ko="바다 위에서 본 피톤 쌍둥이 화산봉" data-en="The Pitons seen from the Caribbean Sea">바다 위에서 본 피톤 쌍둥이 화산봉</span>
+            <span class="photo-text" data-ko="밝은 낮 바다에서 바라본 그로·쁘띠 피톤" data-en="Gros &amp; Petit Piton seen from the sea in bright daylight">밝은 낮 바다에서 바라본 그로·쁘띠 피톤</span>
           </figcaption>
         </figure>
 
-        <figure class="photo-card"
-                data-cap-ko="2015.01.30 · 테라스 너머 피톤 봉우리"
-                data-cap-en="2015.01.30 · Piton peak beyond a coastal terrace">
-          <a class="photo-link" href="images/islands/st-lucia-2015/02-piton-terrace.jpg" target="_blank" rel="noopener">
-            <img src="images/islands/st-lucia-2015/02-piton-terrace.jpg" width="1200" height="800" loading="lazy" decoding="async"
-                 alt="Piton peak rising beyond a veranda with a carved wooden figure and forested hills"
-                 data-ko-alt="나무 조각상이 놓인 테라스 난간 너머로 보이는 피톤 봉우리와 숲"
-                 data-en-alt="Piton peak rising beyond a veranda with a carved wooden figure and forested hills" />
-          </a>
-          <figcaption class="photo-caption">
-            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
-            <span class="photo-text" data-ko="테라스 너머 피톤 봉우리" data-en="Piton peak beyond a coastal terrace">테라스 너머 피톤 봉우리</span>
-          </figcaption>
-        </figure>
-
-        <figure class="photo-card"
+        <figure class="photo-card photo-3x2"
                 data-cap-ko="2015.01.30 · 앙스 샤스타네트 해변 수상 택시"
                 data-cap-en="2015.01.30 · Water taxi off Anse Chastanet">
           <a class="photo-link" href="images/islands/st-lucia-2015/03-anse-chastanet-boat.jpg" target="_blank" rel="noopener">
@@ -620,22 +622,7 @@
           </figcaption>
         </figure>
 
-        <figure class="photo-card"
-                data-cap-ko="2015.01.30 · 짚 파라솔 늘어선 화산모래 해변"
-                data-cap-en="2015.01.30 · Thatched umbrellas along the volcanic sand beach">
-          <a class="photo-link" href="images/islands/st-lucia-2015/04-anse-chastanet-beach.jpg" target="_blank" rel="noopener">
-            <img src="images/islands/st-lucia-2015/04-anse-chastanet-beach.jpg" width="1200" height="800" loading="lazy" decoding="async"
-                 alt="Thatched parasols and loungers lining a dark volcanic sand beach below a forested headland"
-                 data-ko-alt="숲 덮인 곶 아래 짚 파라솔과 선베드가 늘어선 검은 화산모래 해변"
-                 data-en-alt="Thatched parasols and loungers lining a dark volcanic sand beach below a forested headland" />
-          </a>
-          <figcaption class="photo-caption">
-            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
-            <span class="photo-text" data-ko="짚 파라솔 늘어선 화산모래 해변" data-en="Thatched umbrellas along the volcanic sand beach">짚 파라솔 늘어선 화산모래 해변</span>
-          </figcaption>
-        </figure>
-
-        <figure class="photo-card"
+        <figure class="photo-card photo-3x2"
                 data-cap-ko="2015.01.31 · 그로스 아일릿 앞바다와 요트들"
                 data-cap-en="2015.01.31 · Turquoise bay and sailboats off Gros Islet">
           <a class="photo-link" href="images/islands/st-lucia-2015/05-gros-islet-bay.jpg" target="_blank" rel="noopener">
@@ -650,7 +637,7 @@
           </figcaption>
         </figure>
 
-        <figure class="photo-card"
+        <figure class="photo-card photo-centered"
                 data-cap-ko="2015.02.03 · 야자수 실루엣 너머 황금빛 노을"
                 data-cap-en="2015.02.03 · Golden sunset through palm silhouettes">
           <a class="photo-link" href="images/islands/st-lucia-2015/06-caribbean-sunset.jpg" target="_blank" rel="noopener">

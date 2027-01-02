@@ -730,6 +730,12 @@
       text-decoration: underline;
     }
 
+    @media (min-width: 640px) {
+      .island-links {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (min-width: 720px) {
       .masthead {
         padding: 28px 32px 40px;
@@ -879,13 +885,33 @@
         <div class="entry-item" style="padding: 18px 20px;">
           <div class="entry-meta">Island Lover · Essays &amp; Photographs</div>
           <div class="entry-body" style="padding: 10px 0 0;">
-            <p data-ko="바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담을 개인적인 공간입니다."
-               data-en="A personal space for stories, memories, and photographs inspired by the sea and islands.">
-              바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담을 개인적인 공간입니다.
+            <p data-ko="바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담은 개인적인 공간입니다. 세계 섬 지도에서 지금까지 다녀온 8개 섬의 기록으로 바로 이동할 수 있습니다."
+               data-en="A personal space for stories, memories, and photographs inspired by the sea and islands — with a world map that links straight to all eight islands visited so far.">
+              바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담은 개인적인 공간입니다. 세계 섬 지도에서 지금까지 다녀온 8개 섬의 기록으로 바로 이동할 수 있습니다.
             </p>
           </div>
 
           <div class="island-links">
+            <a class="island-link" href="islands.html#aegina-2026">
+              <span data-ko="에기나섬 · 2026" data-en="Aegina · 2026">에기나섬 · 2026</span>
+              <span class="island-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="island-link" href="islands.html#cyprus-2024">
+              <span data-ko="사이프러스 · 리마솔 · 2024" data-en="Limassol, Cyprus · 2024">사이프러스 · 리마솔 · 2024</span>
+              <span class="island-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="island-link" href="islands.html#jeju-2021-2024">
+              <span data-ko="제주도 · 2021–2024" data-en="Jeju · 2021–2024">제주도 · 2021–2024</span>
+              <span class="island-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="island-link" href="islands.html#ulleung-dokdo-2021">
+              <span data-ko="울릉도 · 독도 · 2021" data-en="Ulleungdo &amp; Dokdo · 2021">울릉도 · 독도 · 2021</span>
+              <span class="island-link-arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="island-link" href="islands.html#malta-2018">
+              <span data-ko="몰타 · 2018" data-en="Malta · 2018">몰타 · 2018</span>
+              <span class="island-link-arrow" aria-hidden="true">→</span>
+            </a>
             <a class="island-link" href="islands.html#st-lucia-2015">
               <span data-ko="세인트루시아 · 2015" data-en="Saint Lucia · 2015">세인트루시아 · 2015</span>
               <span class="island-link-arrow" aria-hidden="true">→</span>
@@ -900,7 +926,7 @@
             </a>
           </div>
           <p class="island-all">
-            <a href="islands.html"><span data-ko="전체 섬 기록 보기" data-en="View all island stories">전체 섬 기록 보기</span> <span aria-hidden="true">→</span></a>
+            <a href="islands.html"><span data-ko="전체 섬 지도 &amp; 기록 보기" data-en="View the island map &amp; all stories">전체 섬 지도 &amp; 기록 보기</span> <span aria-hidden="true">→</span></a>
           </p>
         </div>
       </div>

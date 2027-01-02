@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sea &amp; Islands — taehyunyoon.org</title>
+  <style>
+    :root {
+      --ink-blue: #16324F;
+      --ink-blue-soft: #254B73;
+      --paper: #F6F4EE;
+      --paper-raised: #FDFCF9;
+      --text: #1A222B;
+      --text-muted: #52606D;
+      --rule: #D6D1C6;
+      --accent: #8F4A2D;
+      --on-cover: #F6F4EE;
+      --on-cover-muted: #C9D6E3;
+      --font-display: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-body: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+      --font-mono: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink-blue: #102336;
+        --ink-blue-soft: #3B6D9E;
+        --paper: #0E1924;
+        --paper-raised: #142333;
+        --text: #EEF1F4;
+        --text-muted: #A9B8C7;
+        --rule: #2A3C4E;
+        --accent: #E2A282;
+        --on-cover: #F6F4EE;
+        --on-cover-muted: #B6C7D8;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--paper);
+      color: var(--text);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    /* Masthead — same mineral-blue cover band as the main site */
+    .masthead {
+      background: var(--ink-blue);
+      color: var(--on-cover);
+      padding: 20px 20px 28px;
+      padding-top: max(20px, env(safe-area-inset-top));
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .masthead-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 2px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--on-cover-muted);
+      text-decoration: none;
+    }
+
+    .back-link:hover,
+    .back-link:focus-visible {
+      color: var(--on-cover);
+    }
+
+    .back-link:focus-visible {
+      outline: 2px solid #E2A282;
+      outline-offset: 2px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--on-cover-muted);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      min-width: 44px;
+      min-height: 36px;
+      padding: 6px 12px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      background: var(--on-cover);
+      color: #16324F;
+    }
+
+    .hero-kicker {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--on-cover-muted);
+    }
+
+    .hero-name {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(28px, 5.6vw, 40px);
+      line-height: 1.18;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-sub {
+      margin: 10px 0 0;
+      font-size: 15.5px;
+      line-height: 1.6;
+      color: var(--on-cover-muted);
+      max-width: 56ch;
+    }
+
+    /* Sticky island navigation bar — add a new tab here as each island joins */
+    .island-nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--paper-raised);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .island-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      gap: 4px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 0 12px;
+    }
+
+    .island-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .island-tab {
+      display: inline-flex;
+      align-items: center;
+      border-bottom: 2px solid transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 15px;
+      font-weight: 600;
+      white-space: nowrap;
+      padding: 14px 14px 12px;
+      min-height: 48px;
+      text-decoration: none;
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .island-tab:hover,
+    .island-tab:focus-visible {
+      color: var(--text);
+    }
+
+    .island-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .island-tab[aria-current="true"] {
+      color: var(--ink-blue);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .island-tab[aria-current="true"] {
+        color: var(--text);
+      }
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 20px 20px calc(48px + env(safe-area-inset-bottom));
+    }
+
+    /* Island gallery sections */
+    .island-section {
+      padding: 26px 0 12px;
+      scroll-margin-top: 72px;
+    }
+
+    .island-section + .island-section {
+      margin-top: 22px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .island-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 12px;
+      flex-wrap: wrap;
+    }
+
+    .island-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(21px, 3.6vw, 26px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .island-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .island-desc {
+      margin: 8px 0 0;
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.68;
+      max-width: 68ch;
+    }
+
+    .photo-hint {
+      margin: 10px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .photo-card {
+      margin: 0;
+      min-width: 0;
+      background: var(--paper-raised);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .photo-link {
+      display: block;
+      position: relative;
+      line-height: 0;
+      background: #0C1620;
+      cursor: zoom-in;
+    }
+
+    .photo-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: opacity 0.18s ease;
+    }
+
+    .photo-card:not(.wide) .photo-link {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-card:not(.wide) .photo-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .photo-link:hover img {
+      opacity: 0.93;
+    }
+
+    .photo-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .photo-caption {
+      padding: 10px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .photo-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .photo-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .photo-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.5;
+    }
+
+    .photo-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .footer {
+      margin-top: 40px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .footer a {
+      color: var(--text-muted);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .footer a:hover,
+    .footer a:focus-visible {
+      color: var(--accent);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+      background: rgba(8, 13, 19, 0.95);
+      color: #F6F4EE;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-stage {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+      background: #0B141D;
+    }
+
+    .lightbox-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .lightbox-count {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      color: #E2A282;
+    }
+
+    .lightbox-cap {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #C9D6E3;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(14, 25, 36, 0.62);
+      color: #F6F4EE;
+      font-family: var(--font-body);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:active {
+      opacity: 0.72;
+    }
+
+    .lightbox-btn:focus-visible {
+      outline: 2px solid #E2A282;
+      outline-offset: 2px;
+    }
+
+    .lightbox-close {
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      font-size: 26px;
+    }
+
+    .lightbox-prev {
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    @media (min-width: 640px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .photo-card.wide {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (min-width: 720px) {
+      .masthead {
+        padding: 28px 32px 36px;
+      }
+      .island-nav-inner {
+        padding: 0 20px;
+      }
+      main {
+        padding: 24px 32px calc(64px + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="top-bar">
+        <a class="back-link" href="index.html"><span aria-hidden="true">←</span> <span data-ko="메인으로" data-en="Back to home">메인으로</span></a>
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="ko" aria-pressed="false">KO</button>
+        </div>
+      </div>
+      <p class="hero-kicker">Yoon · Myself</p>
+      <h1 class="hero-name" data-ko="바다와 섬" data-en="Sea &amp; Islands">바다와 섬</h1>
+      <p class="hero-sub"
+         data-ko="바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담은 개인적인 기록입니다."
+         data-en="A personal record of stories, memories, and photographs inspired by the sea and islands.">
+        바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담은 개인적인 기록입니다.
+      </p>
+    </div>
+  </header>
+
+  <nav class="island-nav" aria-label="Islands">
+    <div class="island-nav-inner">
+      <a class="island-tab" href="#st-lucia-2015" data-ko="세인트루시아 · 2015" data-en="Saint Lucia · 2015">세인트루시아 · 2015</a>
+      <a class="island-tab" href="#okinawa-2013" data-ko="오키나와 · 2013" data-en="Okinawa · 2013">오키나와 · 2013</a>
+      <a class="island-tab" href="#kota-kinabalu-2011" data-ko="코타키나발루 · 2011" data-en="Kota Kinabalu · 2011">코타키나발루 · 2011</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="island-section" id="st-lucia-2015" data-gallery="st-lucia-2015" aria-labelledby="trip-st-lucia-title">
+      <header class="island-head">
+        <h2 class="island-title" id="trip-st-lucia-title" data-ko="세인트루시아" data-en="Saint Lucia">세인트루시아</h2>
+        <span class="island-date">2015.01–02</span>
+      </header>
+      <p class="island-desc"
+         data-ko="카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 6장 · 여행 지도 1장)."
+         data-en="The twin Pitons, Anse Chastanet, Marigot Bay and Gros Islet on the Caribbean island of Saint Lucia — six photographs and a trip map (January–February 2015).">
+        카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 6장 · 여행 지도 1장).
+      </p>
+      <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
+
+      <div class="photo-grid">
+        <figure class="photo-card"
+                data-cap-ko="2015.01.30 · 바다 위에서 본 피톤 쌍둥이 화산봉"
+                data-cap-en="2015.01.30 · The Pitons seen from the Caribbean Sea">
+          <a class="photo-link" href="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="Twin Pitons volcanic peaks rising from the Caribbean Sea under a cloud-streaked sky"
+                 data-ko-alt="구름 낀 하늘 아래 카리브해 바다 위로 솟은 피톤 쌍둥이 화산봉"
+                 data-en-alt="Twin Pitons volcanic peaks rising from the Caribbean Sea under a cloud-streaked sky" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+            <span class="photo-text" data-ko="바다 위에서 본 피톤 쌍둥이 화산봉" data-en="The Pitons seen from the Caribbean Sea">바다 위에서 본 피톤 쌍둥이 화산봉</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2015.01.30 · 테라스 너머 피톤 봉우리"
+                data-cap-en="2015.01.30 · Piton peak beyond a coastal terrace">
+          <a class="photo-link" href="images/islands/st-lucia-2015/02-piton-terrace.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/02-piton-terrace.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Piton peak rising beyond a veranda with a carved wooden figure and forested hills"
+                 data-ko-alt="나무 조각상이 놓인 테라스 난간 너머로 보이는 피톤 봉우리와 숲"
+                 data-en-alt="Piton peak rising beyond a veranda with a carved wooden figure and forested hills" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+            <span class="photo-text" data-ko="테라스 너머 피톤 봉우리" data-en="Piton peak beyond a coastal terrace">테라스 너머 피톤 봉우리</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2015.01.30 · 앙스 샤스타네트 해변 수상 택시"
+                data-cap-en="2015.01.30 · Water taxi off Anse Chastanet">
+          <a class="photo-link" href="images/islands/st-lucia-2015/03-anse-chastanet-boat.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/03-anse-chastanet-boat.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Small canopied water-taxi boats moored off a beach below a cliff, with sailboats on the horizon"
+                 data-ko-alt="절벽 아래 해변에 정박한 지붕 달린 수상 택시 보트들과 수평선 위 요트"
+                 data-en-alt="Small canopied water-taxi boats moored off a beach below a cliff, with sailboats on the horizon" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+            <span class="photo-text" data-ko="앙스 샤스타네트 해변 수상 택시" data-en="Water taxi off Anse Chastanet">앙스 샤스타네트 해변 수상 택시</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2015.01.30 · 짚 파라솔 늘어선 화산모래 해변"
+                data-cap-en="2015.01.30 · Thatched umbrellas along the volcanic sand beach">
+          <a class="photo-link" href="images/islands/st-lucia-2015/04-anse-chastanet-beach.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/04-anse-chastanet-beach.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Thatched parasols and loungers lining a dark volcanic sand beach below a forested headland"
+                 data-ko-alt="숲 덮인 곶 아래 짚 파라솔과 선베드가 늘어선 검은 화산모래 해변"
+                 data-en-alt="Thatched parasols and loungers lining a dark volcanic sand beach below a forested headland" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+            <span class="photo-text" data-ko="짚 파라솔 늘어선 화산모래 해변" data-en="Thatched umbrellas along the volcanic sand beach">짚 파라솔 늘어선 화산모래 해변</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2015.01.31 · 그로스 아일릿 앞바다와 요트들"
+                data-cap-en="2015.01.31 · Turquoise bay and sailboats off Gros Islet">
+          <a class="photo-link" href="images/islands/st-lucia-2015/05-gros-islet-bay.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/05-gros-islet-bay.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Clear turquoise shallows and sailboats anchored off a small green headland at Gros Islet"
+                 data-ko-alt="그로스 아일릿 앞 에메랄드빛 얕은 바다와 정박한 요트들"
+                 data-en-alt="Clear turquoise shallows and sailboats anchored off a small green headland at Gros Islet" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01.31</span></span>
+            <span class="photo-text" data-ko="그로스 아일릿 앞바다와 요트들" data-en="Turquoise bay and sailboats off Gros Islet">그로스 아일릿 앞바다와 요트들</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2015.02.03 · 야자수 실루엣 너머 황금빛 노을"
+                data-cap-en="2015.02.03 · Golden sunset through palm silhouettes">
+          <a class="photo-link" href="images/islands/st-lucia-2015/06-caribbean-sunset.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/06-caribbean-sunset.jpg" width="1200" height="1200" loading="lazy" decoding="async"
+                 alt="Golden sunset behind silhouetted palm trees along the water with small boats at anchor"
+                 data-ko-alt="물가에 늘어선 야자수 실루엣 뒤로 번지는 황금빛 노을과 작은 배들"
+                 data-en-alt="Golden sunset behind silhouetted palm trees along the water with small boats at anchor" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.02.03</span></span>
+            <span class="photo-text" data-ko="야자수 실루엣 너머 황금빛 노을" data-en="Golden sunset through palm silhouettes">야자수 실루엣 너머 황금빛 노을</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card wide"
+                data-cap-ko="2015.01–02 · 2015 세인트루시아 여행 지도"
+                data-cap-en="2015.01–02 · Trip map of Saint Lucia (2015)">
+          <a class="photo-link" href="images/islands/st-lucia-2015/07-st-lucia-map.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/st-lucia-2015/07-st-lucia-map.jpg" width="1200" height="675" loading="lazy" decoding="async"
+                 alt="Trip map of Saint Lucia: a Caribbean overview map and an island map marked with a pin at St. Lucia"
+                 data-ko-alt="카리브해 지역 지도와 세인트루시아 섬 지도 — 세인트루시아에 핀을 표시한 2015년 여행 지도"
+                 data-en-alt="Trip map of Saint Lucia: a Caribbean overview map and an island map marked with a pin at St. Lucia" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2015.01–02</span><span class="photo-tag" data-ko="여행 지도" data-en="Trip Map">여행 지도</span></span>
+            <span class="photo-text" data-ko="2015 세인트루시아 여행 지도" data-en="Trip map of Saint Lucia (2015)">2015 세인트루시아 여행 지도</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="island-section" id="okinawa-2013" data-gallery="okinawa-2013" aria-labelledby="trip-okinawa-title">
+      <header class="island-head">
+        <h2 class="island-title" id="trip-okinawa-title" data-ko="오키나와 · 자마미섬" data-en="Okinawa &amp; Zamami Island">오키나와 · 자마미섬</h2>
+        <span class="island-date">2013.01</span>
+      </header>
+      <p class="island-desc"
+         data-ko="겨울 벚꽃과 만자모 절벽, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (5일간의 기록)."
+         data-en="Winter cherry blossoms, the cliffs of Cape Manzamo, and the sea and lanes of Zamami Island in the Kerama Islands, reached by ferry — five days in January 2013.">
+        겨울 벚꽃과 만자모 절벽, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (5일간의 기록).
+      </p>
+      <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
+
+      <div class="photo-grid">
+        <figure class="photo-card"
+                data-cap-ko="2013.01.28 · 오키나와 겨울 벚꽃 (칸히자쿠라)"
+                data-cap-en="2013.01.28 · Winter cherry blossoms (Kanhizakura), Okinawa">
+          <a class="photo-link" href="images/islands/okinawa-2013/01-okinawa-sakura.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/01-okinawa-sakura.jpg" width="1200" height="1200" loading="lazy" decoding="async"
+                 alt="Deep pink Kanhizakura cherry blossoms against a blue sky on bare branches"
+                 data-ko-alt="푸른 하늘 아래 활짝 핀 진분홍빛 칸히자쿠라 벚꽃과 앙상한 가지"
+                 data-en-alt="Deep pink Kanhizakura cherry blossoms against a blue sky on bare branches" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.28</span></span>
+            <span class="photo-text" data-ko="오키나와 겨울 벚꽃 (칸히자쿠라)" data-en="Winter cherry blossoms (Kanhizakura), Okinawa">오키나와 겨울 벚꽃 (칸히자쿠라)</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2013.01.28 · 만자모 해식 절벽과 겨울 바다"
+                data-cap-en="2013.01.28 · Sea cliff at Cape Manzamo">
+          <a class="photo-link" href="images/islands/okinawa-2013/02-cape-manzamo.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/02-cape-manzamo.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="The sea-carved cliff of Cape Manzamo above dark winter surf under an overcast sky"
+                 data-ko-alt="흐린 하늘 아래 겨울 바다 위로 뻗은 만자모의 해식 절벽과 파도"
+                 data-en-alt="The sea-carved cliff of Cape Manzamo above dark winter surf under an overcast sky" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.28</span></span>
+            <span class="photo-text" data-ko="만자모 해식 절벽과 겨울 바다" data-en="Sea cliff at Cape Manzamo">만자모 해식 절벽과 겨울 바다</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card wide"
+                data-cap-ko="2013.01.28 · 나키진성 성곽 너머 바다 (파노라마)"
+                data-cap-en="2013.01.28 · Ocean view over the stone walls of Nakijin Castle (panorama)">
+          <a class="photo-link" href="images/islands/okinawa-2013/03-nakijin-castle-sea.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/03-nakijin-castle-sea.jpg" width="1600" height="331" loading="lazy" decoding="async"
+                 alt="Panorama of the ocean and cloud-streaked sky beyond the stone walls of Nakijin Castle"
+                 data-ko-alt="나키진성 석벽 너머로 펼쳐진 바다와 구름 낀 하늘의 파노라마"
+                 data-en-alt="Panorama of the ocean and cloud-streaked sky beyond the stone walls of Nakijin Castle" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.28</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+            <span class="photo-text" data-ko="나키진성 성곽 너머 바다" data-en="Ocean view over the stone walls of Nakijin Castle">나키진성 성곽 너머 바다</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card wide"
+                data-cap-ko="2013.01.29 · 자마미섬으로 향하는 페리 갑판 (파노라마)"
+                data-cap-en="2013.01.29 · Ferry deck bound for Zamami Island (panorama)">
+          <a class="photo-link" href="images/islands/okinawa-2013/04-ferry-to-zamami.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/04-ferry-to-zamami.jpg" width="1600" height="260" loading="lazy" decoding="async"
+                 alt="Panorama from the ferry deck and railings sailing toward islands across sunlit water"
+                 data-ko-alt="섬들 사이로 나아가는 페리의 갑판과 난간, 반짝이는 바다의 파노라마"
+                 data-en-alt="Panorama from the ferry deck and railings sailing toward islands across sunlit water" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+            <span class="photo-text" data-ko="자마미섬으로 향하는 페리 갑판" data-en="Ferry deck bound for Zamami Island">자마미섬으로 향하는 페리 갑판</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card wide"
+                data-cap-ko="2013.01.29 · 에메랄드빛 만과 무인도 (파노라마)"
+                data-cap-en="2013.01.29 · Emerald bay &amp; islets, Zamami (panorama)">
+          <a class="photo-link" href="images/islands/okinawa-2013/05-zamami-bay-pano.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/05-zamami-bay-pano.jpg" width="1456" height="672" loading="lazy" decoding="async"
+                 alt="Emerald bay ringed by green hills and small uninhabited islets beyond"
+                 data-ko-alt="에메랄드빛 만과 초록 숲, 바깥의 무인도들을 내려다본 풍경"
+                 data-en-alt="Emerald bay ringed by green hills and small uninhabited islets beyond" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+            <span class="photo-text" data-ko="에메랄드빛 만과 무인도" data-en="Emerald bay &amp; islets, Zamami">에메랄드빛 만과 무인도</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card wide"
+                data-cap-ko="2013.01.29 · 케라마 제도 너머 빛내림 (파노라마)"
+                data-cap-en="2013.01.29 · Sunbeams over the Kerama Islands (panorama)">
+          <a class="photo-link" href="images/islands/okinawa-2013/06-kerama-sunbeams-pano.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/06-kerama-sunbeams-pano.jpg" width="1600" height="308" loading="lazy" decoding="async"
+                 alt="Panorama of sunbeams breaking through clouds over the Kerama Islands"
+                 data-ko-alt="케라마 제도 위로 구름 사이 빛내림이 쏟아지는 파노라마"
+                 data-en-alt="Panorama of sunbeams breaking through clouds over the Kerama Islands" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+            <span class="photo-text" data-ko="케라마 제도 너머 빛내림" data-en="Sunbeams over the Kerama Islands">케라마 제도 너머 빛내림</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2013.01.30 · 자마미섬의 시사(シーサー) 조각들"
+                data-cap-en="2013.01.30 · Shisa guardian sculptures, Zamami Island">
+          <a class="photo-link" href="images/islands/okinawa-2013/07-zamami-shisa.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/07-zamami-shisa.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Colorful painted shisa guardian sculptures lined up on a wall beside a cycad and a signboard"
+                 data-ko-alt="담장 위에 늘어선 다채로운 시사 조각들과 소철, 안내 간판"
+                 data-en-alt="Colorful painted shisa guardian sculptures lined up on a wall beside a cycad and a signboard" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.30</span></span>
+            <span class="photo-text" data-ko="자마미섬의 시사(シーサー) 조각들" data-en="Shisa guardian sculptures, Zamami Island">자마미섬의 시사(シーサー) 조각들</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2013.01.30 · 자마미섬 골목의 고양이 버스·토토로 담장"
+                data-cap-en="2013.01.30 · Catbus &amp; Totoro mural wall, Zamami">
+          <a class="photo-link" href="images/islands/okinawa-2013/08-zamami-totoro-wall.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/08-zamami-totoro-wall.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                 alt="Catbus and Totoro figures on a roadside wall in a Zamami lane, beside tall cacti"
+                 data-ko-alt="자마미섬 골목 담장 위 고양이 버스와 토토로 조형물, 선인장"
+                 data-en-alt="Catbus and Totoro figures on a roadside wall in a Zamami lane, beside tall cacti" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2013.01.30</span></span>
+            <span class="photo-text" data-ko="자마미섬 골목의 고양이 버스·토토로 담장" data-en="Catbus &amp; Totoro mural wall, Zamami">자마미섬 골목의 고양이 버스·토토로 담장</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="island-section" id="kota-kinabalu-2011" data-gallery="kota-kinabalu-2011" aria-labelledby="trip-kota-kinabalu-title">
+      <header class="island-head">
+        <h2 class="island-title" id="trip-kota-kinabalu-title" data-ko="코타키나발루 · 사피섬" data-en="Kota Kinabalu &amp; Sapi Island">코타키나발루 · 사피섬</h2>
+        <span class="island-date">2011.09</span>
+      </header>
+      <p class="island-desc"
+         data-ko="보르네오섬 키나발루 국립공원과 포링 캐노피 워크웨이, 툰쿠 압둘 라만 해양공원(사피섬)의 숲과 바다 (사진 7장)."
+         data-en="Forest and sea on Borneo — Kinabalu National Park, the Poring Canopy Walkway, and Sapi Island in Tunku Abdul Rahman Marine Park (seven photographs).">
+        보르네오섬 키나발루 국립공원과 포링 캐노피 워크웨이, 툰쿠 압둘 라만 해양공원(사피섬)의 숲과 바다 (사진 7장).
+      </p>
+      <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
+
+      <div class="photo-grid">
+        <figure class="photo-card wide"
+                data-cap-ko="2011.09.07 · 사피섬 백사장과 에메랄드빛 바다"
+                data-cap-en="2011.09.07 · White sand and turquoise sea, Sapi Island">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/01-sapi-beach.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/01-sapi-beach.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="White sand and turquoise shallows at Sapi Island with a small green island offshore"
+                 data-ko-alt="작은 섬을 배경으로 한 사피섬의 하얀 백사장과 에메랄드빛 바다"
+                 data-en-alt="White sand and turquoise shallows at Sapi Island with a small green island offshore" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.07</span></span>
+            <span class="photo-text" data-ko="사피섬 백사장과 에메랄드빛 바다" data-en="White sand and turquoise sea, Sapi Island">사피섬 백사장과 에메랄드빛 바다</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2011.09.08 · 열대 나무 그늘 아래 조약돌 해변"
+                data-cap-en="2011.09.08 · Pebble shore beneath a tropical tree, Sapi Island">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/02-sapi-rocky-shore.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/02-sapi-rocky-shore.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="A broad tropical tree overhanging a pebble beach with gentle surf"
+                 data-ko-alt="잔잔한 파도가 밀려드는 조약돌 해변 위로 드리운 커다란 열대 나무"
+                 data-en-alt="A broad tropical tree overhanging a pebble beach with gentle surf" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+            <span class="photo-text" data-ko="열대 나무 그늘 아래 조약돌 해변" data-en="Pebble shore beneath a tropical tree, Sapi Island">열대 나무 그늘 아래 조약돌 해변</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2011.09.08 · 사피섬 선착장의 사바 국립공원 보트"
+                data-cap-en="2011.09.08 · Sabah Parks boat moored at Sapi Island">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/03-sabah-parks-boat.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/03-sabah-parks-boat.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="White Sabah Parks patrol boat with a Malaysian flag moored at a wooden jetty beside a white-sand cove"
+                 data-ko-alt="백사장이 있는 만의 나무 부두에 말레이시아 국기와 함께 정박한 사바 국립공원 보트"
+                 data-en-alt="White Sabah Parks patrol boat with a Malaysian flag moored at a wooden jetty beside a white-sand cove" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+            <span class="photo-text" data-ko="사피섬 선착장의 사바 국립공원 보트" data-en="Sabah Parks boat moored at Sapi Island">사피섬 선착장의 사바 국립공원 보트</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2011.09.06 · 포링 캐노피 워크웨이 출렁다리"
+                data-cap-en="2011.09.06 · Poring Canopy Walkway suspension bridge">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/04-poring-canopy-walkway.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/04-poring-canopy-walkway.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="Narrow suspension bridge with rope and mesh railings running through the rainforest canopy at Poring"
+                 data-ko-alt="포링 열대우림 숲 위로 이어진 밧줄과 그물 난간의 좁은 출렁다리"
+                 data-en-alt="Narrow suspension bridge with rope and mesh railings running through the rainforest canopy at Poring" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.06</span></span>
+            <span class="photo-text" data-ko="포링 캐노피 워크웨이 출렁다리" data-en="Poring Canopy Walkway suspension bridge">포링 캐노피 워크웨이 출렁다리</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2011.09.07 · 얕은 바다에서 만난 대왕조개"
+                data-cap-en="2011.09.07 · Giant clam in clear shallow water">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/05-giant-clam.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/05-giant-clam.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="A hand holding a giant clam with wavy shell edges above clear shallow sea water"
+                 data-ko-alt="맑고 얕은 바다 위로 손에 들어 올린 물결무늬 대왕조개"
+                 data-en-alt="A hand holding a giant clam with wavy shell edges above clear shallow sea water" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.07</span></span>
+            <span class="photo-text" data-ko="얕은 바다에서 만난 대왕조개" data-en="Giant clam in clear shallow water">얕은 바다에서 만난 대왕조개</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2011.09.08 · 사피섬 숲길의 야생 왕도마뱀"
+                data-cap-en="2011.09.08 · Wild monitor lizard on Sapi Island">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/06-monitor-lizard.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/06-monitor-lizard.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="A large dark monitor lizard walking across leaf-littered ground in low jungle"
+                 data-ko-alt="낙엽이 깔린 숲 바닥을 기어가는 검은 빛깔의 커다란 왕도마뱀"
+                 data-en-alt="A large dark monitor lizard walking across leaf-littered ground in low jungle" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+            <span class="photo-text" data-ko="사피섬 숲길의 야생 왕도마뱀" data-en="Wild monitor lizard on Sapi Island">사피섬 숲길의 야생 왕도마뱀</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card"
+                data-cap-ko="2011.09.08 · 부두 아래 떼 지은 물고기들"
+                data-cap-en="2011.09.08 · School of fish beneath the jetty">
+          <a class="photo-link" href="images/islands/kota-kinabalu-2011/07-jetty-fish.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/kota-kinabalu-2011/07-jetty-fish.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                 alt="A dense school of small fish visible in green shallows beneath a wooden jetty"
+                 data-ko-alt="나무 부두 아래 옅은 물속에 무리 지어 헤엄치는 작은 물고기들"
+                 data-en-alt="A dense school of small fish visible in green shallows beneath a wooden jetty" />
+          </a>
+          <figcaption class="photo-caption">
+            <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+            <span class="photo-text" data-ko="부두 아래 떼 지은 물고기들" data-en="School of fish beneath the jetty">부두 아래 떼 지은 물고기들</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>© 2027 Tae Hyun Yoon</span>
+      <a href="index.html"><span aria-hidden="true">←</span> <span data-ko="메인으로" data-en="Back to home">메인으로</span></a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar" aria-live="polite">
+      <span class="lightbox-count"></span>
+      <span class="lightbox-cap" data-ko="" data-en=""></span>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" title="Close (Esc)">×</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo" title="Previous (←)">‹</button>
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo" title="Next (→)">›</button>
+  </div>
+
+  <script>
+    (function () {
+      const LANG_KEY = "taehyunyoon_lang";
+
+      function applyLang(lang) {
+        document.documentElement.lang = lang;
+        document.title = lang === "ko" ? "바다와 섬 — taehyunyoon.org" : "Sea & Islands — taehyunyoon.org";
+        document.querySelectorAll(".lang-btn").forEach((btn) => {
+          btn.setAttribute("aria-pressed", String(btn.dataset.lang === lang));
+        });
+        document.querySelectorAll("[data-ko][data-en]").forEach((el) => {
+          el.textContent = lang === "en" ? el.dataset.en : el.dataset.ko;
+        });
+        document.querySelectorAll("[data-ko-alt][data-en-alt]").forEach((el) => {
+          el.setAttribute("alt", lang === "en" ? el.dataset.enAlt : el.dataset.koAlt);
+        });
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lang = btn.dataset.lang;
+          applyLang(lang);
+          try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+        });
+      });
+
+      let initialLang = "en";
+      try {
+        const savedLang = localStorage.getItem(LANG_KEY);
+        if (savedLang === "en" || savedLang === "ko") initialLang = savedLang;
+      } catch (e) {}
+      applyLang(initialLang);
+    })();
+
+    /* Sticky island tabs: mark the island currently in view */
+    (function () {
+      const tabs = Array.from(document.querySelectorAll(".island-tab"));
+      if (!tabs.length) return;
+      const sections = tabs.map((tab) => document.querySelector(tab.getAttribute("href"))).filter(Boolean);
+      if (!sections.length) return;
+      let ticking = false;
+      function update() {
+        ticking = false;
+        let current = sections[0];
+        sections.forEach((sec) => {
+          if (sec.getBoundingClientRect().top - 90 <= 0) current = sec;
+        });
+        tabs.forEach((tab) => {
+          if (tab.getAttribute("href") === "#" + current.id) tab.setAttribute("aria-current", "true");
+          else tab.removeAttribute("aria-current");
+        });
+      }
+      window.addEventListener("scroll", () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+      }, { passive: true });
+      window.addEventListener("resize", update);
+      update();
+    })();
+
+    /* Photo lightbox — one independent gallery per island section (data-gallery); the link stays as a no-JS fallback */
+    (function () {
+      const box = document.getElementById("lightbox");
+      if (!box) return;
+      const groups = new Map();
+      document.querySelectorAll(".photo-grid .photo-link").forEach((link) => {
+        const card = link.closest("[data-gallery]");
+        const key = card ? card.dataset.gallery : "_default";
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(link);
+      });
+      if (!groups.size) return;
+      const img = box.querySelector(".lightbox-img");
+      const cap = box.querySelector(".lightbox-cap");
+      const count = box.querySelector(".lightbox-count");
+      const btnClose = box.querySelector(".lightbox-close");
+      const btnPrev = box.querySelector(".lightbox-prev");
+      const btnNext = box.querySelector(".lightbox-next");
+      let idx = 0;
+      let active = [];
+      let lastFocus = null;
+
+      function render() {
+        const link = active[idx];
+        if (!link) return;
+        const fig = link.closest("figure");
+        const thumb = link.querySelector("img");
+        const lang = document.documentElement.lang === "ko" ? "ko" : "en";
+        img.src = link.getAttribute("href");
+        img.dataset.koAlt = thumb ? (thumb.dataset.koAlt || "") : "";
+        img.dataset.enAlt = thumb ? (thumb.dataset.enAlt || "") : "";
+        img.alt = lang === "en" ? img.dataset.enAlt : img.dataset.koAlt;
+        cap.dataset.ko = fig ? (fig.dataset.capKo || "") : "";
+        cap.dataset.en = fig ? (fig.dataset.capEn || "") : "";
+        cap.textContent = lang === "en" ? cap.dataset.en : cap.dataset.ko;
+        count.textContent = (idx + 1) + " / " + active.length;
+      }
+
+      function open(list, i) {
+        active = list;
+        idx = (i + active.length) % active.length;
+        lastFocus = document.activeElement;
+        render();
+        box.hidden = false;
+        document.body.style.overflow = "hidden";
+        btnClose.focus();
+      }
+
+      function close() {
+        box.hidden = true;
+        document.body.style.overflow = "";
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      function step(delta) {
+        if (!active.length) return;
+        idx = (idx + delta + active.length) % active.length;
+        render();
+      }
+
+      groups.forEach((list) => {
+        list.forEach((link, i) => {
+          link.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            open(list, i);
+          });
+        });
+      });
+
+      btnClose.addEventListener("click", close);
+      btnPrev.addEventListener("click", () => step(-1));
+      btnNext.addEventListener("click", () => step(1));
+
+      box.addEventListener("click", (e) => {
+        if (e.target === box || e.target.classList.contains("lightbox-stage")) close();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (box.hidden) return;
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "ArrowRight") step(1);
+      });
+
+      let sx = 0, sy = 0;
+      box.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      box.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

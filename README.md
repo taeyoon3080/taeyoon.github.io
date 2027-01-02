@@ -16,6 +16,6 @@ Apex `taehyunyoon.org` → A records `185.199.108.153`, `185.199.109.153`, `185.
 ## Public contact
 
 - Hanyang University / Yoon Lab: `taeyoon@hanyang.ac.kr` · +82-2-2220-0940
-- Yoon Idea Lab: `yoon@yoonidealab.com` · +82-2-2220-4594
+- Yoon Idea Lab: `yoon@yoonidealab.com` · +82-2-2220-0940
 
 No home address or personal phone number is published on this site.

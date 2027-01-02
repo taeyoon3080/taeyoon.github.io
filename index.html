@@ -1630,7 +1630,7 @@
 
     /* Sea & Islands photo lightbox (opens instead of the link; the link stays as a no-JS fallback) */
     (function () {
-      const links = Array.from(document.querySelectorAll("#yoon-islands .photo-link"));
+      const links = Array.from(document.querySelectorAll(".photo-grid .photo-link"));
       const box = document.getElementById("lightbox");
       if (!links.length || !box) return;
       const img = box.querySelector(".lightbox-img");

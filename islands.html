@@ -346,6 +346,51 @@
       max-width: 460px;
     }
 
+    /* Portrait 3:4 cards: match the frame to the photo so no dark bars show */
+    .photo-card.photo-3x4:not(.wide) .photo-link {
+      aspect-ratio: 3 / 4;
+    }
+
+    .photo-card.photo-3x4:not(.wide) .photo-link img {
+      object-fit: contain;
+    }
+
+    /* 4:3 landscape cards: match the frame to the photo so no dark bars show */
+    .photo-card.photo-4x3:not(.wide) .photo-link {
+      aspect-ratio: 4 / 3;
+    }
+
+    .photo-card.photo-4x3:not(.wide) .photo-link img {
+      object-fit: cover;
+    }
+
+    /* Diptych row: a square and a landscape photo side by side at the same height */
+    .photo-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .photo-pair .photo-card:not(.wide) .photo-link {
+      aspect-ratio: auto;
+      display: block;
+    }
+
+    .photo-pair .photo-card:not(.wide) .photo-link img {
+      width: 100%;
+      height: auto;
+      object-fit: initial;
+    }
+
+    @media (min-width: 640px) {
+      .photo-pair {
+        grid-column: 1 / -1;
+        grid-template-columns: 769fr 1200fr;
+        align-items: start;
+      }
+    }
+
     .photo-link:hover img {
       opacity: 0.93;
     }
@@ -675,13 +720,14 @@
         <span class="island-date">2013.01</span>
       </header>
       <p class="island-desc"
-         data-ko="겨울 벚꽃과 만자모 절벽, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (5일간의 기록)."
-         data-en="Winter cherry blossoms, the cliffs of Cape Manzamo, and the sea and lanes of Zamami Island in the Kerama Islands, reached by ferry — five days in January 2013.">
-        겨울 벚꽃과 만자모 절벽, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (5일간의 기록).
+         data-ko="겨울 벚꽃과 만자모 절벽, 츄라우미 수족관의 고래상어와 만타 가오리, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (사진 8장 · 5일간의 기록)."
+         data-en="Winter cherry blossoms, the cliffs of Cape Manzamo, the whale shark and manta rays of Churaumi Aquarium, and the sea and lanes of Zamami Island in the Kerama Islands, reached by ferry — eight photographs from five days in January 2013.">
+        겨울 벚꽃과 만자모 절벽, 츄라우미 수족관의 고래상어와 만타 가오리, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (사진 8장 · 5일간의 기록).
       </p>
       <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
 
       <div class="photo-grid">
+        <div class="photo-pair">
         <figure class="photo-card"
                 data-cap-ko="2013.01.28 · 오키나와 겨울 벚꽃 (칸히자쿠라)"
                 data-cap-en="2013.01.28 · Winter cherry blossoms (Kanhizakura), Okinawa">
@@ -701,7 +747,7 @@
                 data-cap-ko="2013.01.28 · 만자모 해식 절벽과 겨울 바다"
                 data-cap-en="2013.01.28 · Sea cliff at Cape Manzamo">
           <a class="photo-link" href="images/islands/okinawa-2013/02-cape-manzamo.jpg" target="_blank" rel="noopener">
-            <img src="images/islands/okinawa-2013/02-cape-manzamo.jpg" width="900" height="1200" loading="lazy" decoding="async"
+            <img src="images/islands/okinawa-2013/02-cape-manzamo.jpg" width="1200" height="769" loading="lazy" decoding="async"
                  alt="The sea-carved cliff of Cape Manzamo above dark winter surf under an overcast sky"
                  data-ko-alt="흐린 하늘 아래 겨울 바다 위로 뻗은 만자모의 해식 절벽과 파도"
                  data-en-alt="The sea-carved cliff of Cape Manzamo above dark winter surf under an overcast sky" />
@@ -711,34 +757,35 @@
             <span class="photo-text" data-ko="만자모 해식 절벽과 겨울 바다" data-en="Sea cliff at Cape Manzamo">만자모 해식 절벽과 겨울 바다</span>
           </figcaption>
         </figure>
+        </div>
 
         <figure class="photo-card wide"
-                data-cap-ko="2013.01.28 · 나키진성 성곽 너머 바다 (파노라마)"
-                data-cap-en="2013.01.28 · Ocean view over the stone walls of Nakijin Castle (panorama)">
-          <a class="photo-link" href="images/islands/okinawa-2013/03-nakijin-castle-sea.jpg" target="_blank" rel="noopener">
-            <img src="images/islands/okinawa-2013/03-nakijin-castle-sea.jpg" width="1600" height="331" loading="lazy" decoding="async"
-                 alt="Panorama of the ocean and cloud-streaked sky beyond the stone walls of Nakijin Castle"
-                 data-ko-alt="나키진성 석벽 너머로 펼쳐진 바다와 구름 낀 하늘의 파노라마"
-                 data-en-alt="Panorama of the ocean and cloud-streaked sky beyond the stone walls of Nakijin Castle" />
+                data-cap-ko="2013.01.28 · 츄라우미 수족관 쿠로시오의 바다 · 고래상어"
+                data-cap-en="2013.01.28 · Whale shark in the Kuroshio Sea tank, Churaumi Aquarium">
+          <a class="photo-link" href="images/islands/okinawa-2013/03-churaumi-whale-shark.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/03-churaumi-whale-shark.jpg" width="1200" height="557" loading="lazy" decoding="async"
+                 alt="A spotted whale shark swimming through the turquoise Kuroshio Sea tank with small fish around it"
+                 data-ko-alt="에메랄드빛 쿠로시오 수조를 가로질러 헤엄치는 점무늬 고래상어와 작은 물고기들"
+                 data-en-alt="A spotted whale shark swimming through the turquoise Kuroshio Sea tank with small fish around it" />
           </a>
           <figcaption class="photo-caption">
-            <span class="photo-meta"><span class="photo-date">2013.01.28</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
-            <span class="photo-text" data-ko="나키진성 성곽 너머 바다" data-en="Ocean view over the stone walls of Nakijin Castle">나키진성 성곽 너머 바다</span>
+            <span class="photo-meta"><span class="photo-date">2013.01.28</span></span>
+            <span class="photo-text" data-ko="츄라우미 수족관 쿠로시오의 바다 · 고래상어" data-en="Whale shark in the Kuroshio Sea tank, Churaumi Aquarium">츄라우미 수족관 쿠로시오의 바다 · 고래상어</span>
           </figcaption>
         </figure>
 
-        <figure class="photo-card wide"
-                data-cap-ko="2013.01.29 · 자마미섬으로 향하는 페리 갑판 (파노라마)"
-                data-cap-en="2013.01.29 · Ferry deck bound for Zamami Island (panorama)">
-          <a class="photo-link" href="images/islands/okinawa-2013/04-ferry-to-zamami.jpg" target="_blank" rel="noopener">
-            <img src="images/islands/okinawa-2013/04-ferry-to-zamami.jpg" width="1600" height="260" loading="lazy" decoding="async"
-                 alt="Panorama from the ferry deck and railings sailing toward islands across sunlit water"
-                 data-ko-alt="섬들 사이로 나아가는 페리의 갑판과 난간, 반짝이는 바다의 파노라마"
-                 data-en-alt="Panorama from the ferry deck and railings sailing toward islands across sunlit water" />
+        <figure class="photo-card photo-centered photo-3x4"
+                data-cap-ko="2013.01.28 · 츄라우미 수족관 아쿠아룸 아래에서 본 만타 가오리"
+                data-cap-en="2013.01.28 · Manta ray seen from below in the Aqua Room, Churaumi Aquarium">
+          <a class="photo-link" href="images/islands/okinawa-2013/04-churaumi-manta-ray.jpg" target="_blank" rel="noopener">
+            <img src="images/islands/okinawa-2013/04-churaumi-manta-ray.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                 alt="Silhouette of a manta ray seen from below against shimmering water in the aquarium tank"
+                 data-ko-alt="물결 빛이 반짝이는 수조 아래에서 올려다본 만타 가오리의 실루엣"
+                 data-en-alt="Silhouette of a manta ray seen from below against shimmering water in the aquarium tank" />
           </a>
           <figcaption class="photo-caption">
-            <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
-            <span class="photo-text" data-ko="자마미섬으로 향하는 페리 갑판" data-en="Ferry deck bound for Zamami Island">자마미섬으로 향하는 페리 갑판</span>
+            <span class="photo-meta"><span class="photo-date">2013.01.28</span></span>
+            <span class="photo-text" data-ko="츄라우미 수족관 아쿠아룸 아래에서 본 만타 가오리" data-en="Manta ray seen from below in the Aqua Room, Churaumi Aquarium">츄라우미 수족관 아쿠아룸 아래에서 본 만타 가오리</span>
           </figcaption>
         </figure>
 
@@ -772,7 +819,7 @@
           </figcaption>
         </figure>
 
-        <figure class="photo-card"
+        <figure class="photo-card photo-4x3"
                 data-cap-ko="2013.01.30 · 자마미섬의 시사(シーサー) 조각들"
                 data-cap-en="2013.01.30 · Shisa guardian sculptures, Zamami Island">
           <a class="photo-link" href="images/islands/okinawa-2013/07-zamami-shisa.jpg" target="_blank" rel="noopener">
@@ -787,7 +834,7 @@
           </figcaption>
         </figure>
 
-        <figure class="photo-card"
+        <figure class="photo-card photo-4x3"
                 data-cap-ko="2013.01.30 · 자마미섬 골목의 고양이 버스·토토로 담장"
                 data-cap-en="2013.01.30 · Catbus &amp; Totoro mural wall, Zamami">
           <a class="photo-link" href="images/islands/okinawa-2013/08-zamami-totoro-wall.jpg" target="_blank" rel="noopener">

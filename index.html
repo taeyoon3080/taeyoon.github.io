@@ -666,6 +666,265 @@
       gap: 8px;
     }
 
+    /* Sea & Islands — photo story card, plate grid, and lightbox */
+    .trip-card {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .trip-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px 12px;
+      flex-wrap: wrap;
+    }
+
+    .trip-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      color: var(--text);
+    }
+
+    .trip-date {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .trip-desc {
+      margin: 6px 0 0;
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    .photo-hint {
+      margin: 10px 0 0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.01em;
+      color: var(--text-muted);
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .photo-card {
+      margin: 0;
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .photo-link {
+      display: block;
+      position: relative;
+      line-height: 0;
+      background: #0C1620;
+      cursor: zoom-in;
+    }
+
+    .photo-link img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: opacity 0.18s ease;
+    }
+
+    .photo-card:not(.wide) .photo-link {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .photo-card:not(.wide) .photo-link img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .photo-link:hover img {
+      opacity: 0.93;
+    }
+
+    .photo-link:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    .photo-caption {
+      padding: 10px 12px 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .photo-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .photo-date {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+    }
+
+    .photo-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      padding: 1px 7px;
+      line-height: 1.5;
+    }
+
+    .photo-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: max(14px, env(safe-area-inset-top)) 12px max(14px, env(safe-area-inset-bottom));
+      background: rgba(8, 13, 19, 0.95);
+      color: #F6F4EE;
+    }
+
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox-stage {
+      flex: 1 1 auto;
+      width: 100%;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      border-radius: 4px;
+      box-shadow: 0 12px 44px rgba(0, 0, 0, 0.55);
+      background: #0B141D;
+    }
+
+    .lightbox-bar {
+      flex: 0 0 auto;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 12px;
+      max-width: 900px;
+      text-align: center;
+    }
+
+    .lightbox-count {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      color: #E2A282;
+    }
+
+    .lightbox-cap {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #C9D6E3;
+    }
+
+    .lightbox-btn {
+      position: absolute;
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 50%;
+      background: rgba(14, 25, 36, 0.62);
+      color: #F6F4EE;
+      font-family: var(--font-body);
+      font-size: 24px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .lightbox-btn:active {
+      opacity: 0.72;
+    }
+
+    .lightbox-btn:focus-visible {
+      outline: 2px solid #E2A282;
+      outline-offset: 2px;
+    }
+
+    .lightbox-close {
+      top: max(12px, env(safe-area-inset-top));
+      right: 12px;
+      font-size: 26px;
+    }
+
+    .lightbox-prev {
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    .lightbox-next {
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+    }
+
+    @media (min-width: 640px) {
+      .photo-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .photo-card.wide {
+        grid-column: 1 / -1;
+      }
+    }
+
     @media (min-width: 720px) {
       .masthead {
         padding: 28px 32px 40px;
@@ -819,10 +1078,142 @@
                data-en="A personal space for stories, memories, and photographs inspired by the sea and islands.">
               바다와 섬에서 얻은 영감, 여행의 기억과 사진을 담을 개인적인 공간입니다.
             </p>
-            <div class="pub-indent">
-              <div class="entry-meta" style="margin: 0;" data-ko="에세이 · 사진 추가 예정" data-en="Personal essays &amp; photographs coming soon.">에세이 · 사진 추가 예정</div>
-            </div>
           </div>
+
+          <article class="trip-card" aria-labelledby="trip-okinawa-title">
+            <header class="trip-head">
+              <h4 class="trip-title" id="trip-okinawa-title" data-ko="오키나와 · 자마미섬" data-en="Okinawa &amp; Zamami Island">오키나와 · 자마미섬</h4>
+              <span class="trip-date">2013.01</span>
+            </header>
+            <p class="trip-desc"
+               data-ko="겨울 벚꽃과 만자모 절벽, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (5일간의 기록)."
+               data-en="Winter cherry blossoms, the cliffs of Cape Manzamo, and the sea and lanes of Zamami Island in the Kerama Islands, reached by ferry — five days in January 2013.">
+              겨울 벚꽃과 만자모 절벽, 페리를 타고 건너간 케라마 제도 자마미섬의 바다와 골목 풍경 (5일간의 기록).
+            </p>
+            <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
+
+            <div class="photo-grid">
+              <figure class="photo-card"
+                      data-cap-ko="2013.01.28 · 오키나와 겨울 벚꽃 (칸히자쿠라)"
+                      data-cap-en="2013.01.28 · Winter cherry blossoms (Kanhizakura), Okinawa">
+                <a class="photo-link" href="images/islands/okinawa-2013/01-okinawa-sakura.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/01-okinawa-sakura.jpg" width="1200" height="1200" loading="lazy" decoding="async"
+                       alt="Deep pink Kanhizakura cherry blossoms against a blue sky on bare branches"
+                       data-ko-alt="푸른 하늘 아래 활짝 핀 진분홍빛 칸히자쿠라 벚꽃과 앙상한 가지"
+                       data-en-alt="Deep pink Kanhizakura cherry blossoms against a blue sky on bare branches" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.28</span></span>
+                  <span class="photo-text" data-ko="오키나와 겨울 벚꽃 (칸히자쿠라)" data-en="Winter cherry blossoms (Kanhizakura), Okinawa">오키나와 겨울 벚꽃 (칸히자쿠라)</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2013.01.28 · 만자모 해식 절벽과 겨울 바다"
+                      data-cap-en="2013.01.28 · Sea cliff at Cape Manzamo">
+                <a class="photo-link" href="images/islands/okinawa-2013/02-cape-manzamo.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/02-cape-manzamo.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                       alt="The sea-carved cliff of Cape Manzamo above dark winter surf under an overcast sky"
+                       data-ko-alt="흐린 하늘 아래 겨울 바다 위로 뻗은 만자모의 해식 절벽과 파도"
+                       data-en-alt="The sea-carved cliff of Cape Manzamo above dark winter surf under an overcast sky" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.28</span></span>
+                  <span class="photo-text" data-ko="만자모 해식 절벽과 겨울 바다" data-en="Sea cliff at Cape Manzamo">만자모 해식 절벽과 겨울 바다</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card wide"
+                      data-cap-ko="2013.01.28 · 나키진성 성곽 너머 바다 (파노라마)"
+                      data-cap-en="2013.01.28 · Ocean view over the stone walls of Nakijin Castle (panorama)">
+                <a class="photo-link" href="images/islands/okinawa-2013/03-nakijin-castle-sea.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/03-nakijin-castle-sea.jpg" width="1600" height="331" loading="lazy" decoding="async"
+                       alt="Panorama of the ocean and cloud-streaked sky beyond the stone walls of Nakijin Castle"
+                       data-ko-alt="나키진성 석벽 너머로 펼쳐진 바다와 구름 낀 하늘의 파노라마"
+                       data-en-alt="Panorama of the ocean and cloud-streaked sky beyond the stone walls of Nakijin Castle" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.28</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+                  <span class="photo-text" data-ko="나키진성 성곽 너머 바다" data-en="Ocean view over the stone walls of Nakijin Castle">나키진성 성곽 너머 바다</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card wide"
+                      data-cap-ko="2013.01.29 · 자마미섬으로 향하는 페리 갑판 (파노라마)"
+                      data-cap-en="2013.01.29 · Ferry deck bound for Zamami Island (panorama)">
+                <a class="photo-link" href="images/islands/okinawa-2013/04-ferry-to-zamami.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/04-ferry-to-zamami.jpg" width="1600" height="260" loading="lazy" decoding="async"
+                       alt="Panorama from the ferry deck and railings sailing toward islands across sunlit water"
+                       data-ko-alt="섬들 사이로 나아가는 페리의 갑판과 난간, 반짝이는 바다의 파노라마"
+                       data-en-alt="Panorama from the ferry deck and railings sailing toward islands across sunlit water" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+                  <span class="photo-text" data-ko="자마미섬으로 향하는 페리 갑판" data-en="Ferry deck bound for Zamami Island">자마미섬으로 향하는 페리 갑판</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card wide"
+                      data-cap-ko="2013.01.29 · 에메랄드빛 만과 무인도 (파노라마)"
+                      data-cap-en="2013.01.29 · Emerald bay &amp; islets, Zamami (panorama)">
+                <a class="photo-link" href="images/islands/okinawa-2013/05-zamami-bay-pano.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/05-zamami-bay-pano.jpg" width="1456" height="672" loading="lazy" decoding="async"
+                       alt="Emerald bay ringed by green hills and small uninhabited islets beyond"
+                       data-ko-alt="에메랄드빛 만과 초록 숲, 바깥의 무인도들을 내려다본 풍경"
+                       data-en-alt="Emerald bay ringed by green hills and small uninhabited islets beyond" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+                  <span class="photo-text" data-ko="에메랄드빛 만과 무인도" data-en="Emerald bay &amp; islets, Zamami">에메랄드빛 만과 무인도</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card wide"
+                      data-cap-ko="2013.01.29 · 케라마 제도 너머 빛내림 (파노라마)"
+                      data-cap-en="2013.01.29 · Sunbeams over the Kerama Islands (panorama)">
+                <a class="photo-link" href="images/islands/okinawa-2013/06-kerama-sunbeams-pano.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/06-kerama-sunbeams-pano.jpg" width="1600" height="308" loading="lazy" decoding="async"
+                       alt="Panorama of sunbeams breaking through clouds over the Kerama Islands"
+                       data-ko-alt="케라마 제도 위로 구름 사이 빛내림이 쏟아지는 파노라마"
+                       data-en-alt="Panorama of sunbeams breaking through clouds over the Kerama Islands" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.29</span><span class="photo-tag" data-ko="파노라마" data-en="Panorama">파노라마</span></span>
+                  <span class="photo-text" data-ko="케라마 제도 너머 빛내림" data-en="Sunbeams over the Kerama Islands">케라마 제도 너머 빛내림</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2013.01.30 · 자마미섬의 시사(シーサー) 조각들"
+                      data-cap-en="2013.01.30 · Shisa guardian sculptures, Zamami Island">
+                <a class="photo-link" href="images/islands/okinawa-2013/07-zamami-shisa.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/07-zamami-shisa.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                       alt="Colorful painted shisa guardian sculptures lined up on a wall beside a cycad and a signboard"
+                       data-ko-alt="담장 위에 늘어선 다채로운 시사 조각들과 소철, 안내 간판"
+                       data-en-alt="Colorful painted shisa guardian sculptures lined up on a wall beside a cycad and a signboard" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.30</span></span>
+                  <span class="photo-text" data-ko="자마미섬의 시사(シーサー) 조각들" data-en="Shisa guardian sculptures, Zamami Island">자마미섬의 시사(シーサー) 조각들</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2013.01.30 · 자마미섬 골목의 고양이 버스·토토로 담장"
+                      data-cap-en="2013.01.30 · Catbus &amp; Totoro mural wall, Zamami">
+                <a class="photo-link" href="images/islands/okinawa-2013/08-zamami-totoro-wall.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/okinawa-2013/08-zamami-totoro-wall.jpg" width="1200" height="900" loading="lazy" decoding="async"
+                       alt="Catbus and Totoro figures on a roadside wall in a Zamami lane, beside tall cacti"
+                       data-ko-alt="자마미섬 골목 담장 위 고양이 버스와 토토로 조형물, 선인장"
+                       data-en-alt="Catbus and Totoro figures on a roadside wall in a Zamami lane, beside tall cacti" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2013.01.30</span></span>
+                  <span class="photo-text" data-ko="자마미섬 골목의 고양이 버스·토토로 담장" data-en="Catbus &amp; Totoro mural wall, Zamami">자마미섬 골목의 고양이 버스·토토로 담장</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
         </div>
       </div>
 
@@ -1162,6 +1553,19 @@
     </footer>
   </main>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <div class="lightbox-stage">
+      <img class="lightbox-img" src="" alt="" />
+    </div>
+    <div class="lightbox-bar" aria-live="polite">
+      <span class="lightbox-count"></span>
+      <span class="lightbox-cap" data-ko="" data-en=""></span>
+    </div>
+    <button type="button" class="lightbox-btn lightbox-close" aria-label="Close" title="Close (Esc)">×</button>
+    <button type="button" class="lightbox-btn lightbox-prev" aria-label="Previous photo" title="Previous (←)">‹</button>
+    <button type="button" class="lightbox-btn lightbox-next" aria-label="Next photo" title="Next (→)">›</button>
+  </div>
+
   <script>
     (function () {
       const LANG_KEY = "taehyunyoon_lang";
@@ -1174,6 +1578,9 @@
         });
         document.querySelectorAll("[data-ko][data-en]").forEach((el) => {
           el.textContent = lang === "en" ? el.dataset.en : el.dataset.ko;
+        });
+        document.querySelectorAll("[data-ko-alt][data-en-alt]").forEach((el) => {
+          el.setAttribute("alt", lang === "en" ? el.dataset.enAlt : el.dataset.koAlt);
         });
       }
 
@@ -1219,6 +1626,93 @@
         if (savedTab && ["yoon", "lab", "idealab"].includes(savedTab)) applyTab(savedTab);
       } catch (e) {}
       applyLang(initialLang);
+    })();
+
+    /* Sea & Islands photo lightbox (opens instead of the link; the link stays as a no-JS fallback) */
+    (function () {
+      const links = Array.from(document.querySelectorAll("#yoon-islands .photo-link"));
+      const box = document.getElementById("lightbox");
+      if (!links.length || !box) return;
+      const img = box.querySelector(".lightbox-img");
+      const cap = box.querySelector(".lightbox-cap");
+      const count = box.querySelector(".lightbox-count");
+      const btnClose = box.querySelector(".lightbox-close");
+      const btnPrev = box.querySelector(".lightbox-prev");
+      const btnNext = box.querySelector(".lightbox-next");
+      let idx = 0;
+      let lastFocus = null;
+
+      function render() {
+        const link = links[idx];
+        const fig = link.closest("figure");
+        const thumb = link.querySelector("img");
+        const lang = document.documentElement.lang === "ko" ? "ko" : "en";
+        img.src = link.getAttribute("href");
+        img.dataset.koAlt = thumb ? (thumb.dataset.koAlt || "") : "";
+        img.dataset.enAlt = thumb ? (thumb.dataset.enAlt || "") : "";
+        img.alt = lang === "en" ? img.dataset.enAlt : img.dataset.koAlt;
+        cap.dataset.ko = fig ? (fig.dataset.capKo || "") : "";
+        cap.dataset.en = fig ? (fig.dataset.capEn || "") : "";
+        cap.textContent = lang === "en" ? cap.dataset.en : cap.dataset.ko;
+        count.textContent = (idx + 1) + " / " + links.length;
+      }
+
+      function open(i) {
+        idx = (i + links.length) % links.length;
+        lastFocus = document.activeElement;
+        render();
+        box.hidden = false;
+        document.body.style.overflow = "hidden";
+        btnClose.focus();
+      }
+
+      function close() {
+        box.hidden = true;
+        document.body.style.overflow = "";
+        if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus();
+      }
+
+      function step(delta) {
+        idx = (idx + delta + links.length) % links.length;
+        render();
+      }
+
+      links.forEach((link, i) => {
+        link.addEventListener("click", (e) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+          e.preventDefault();
+          open(i);
+        });
+      });
+
+      btnClose.addEventListener("click", close);
+      btnPrev.addEventListener("click", () => step(-1));
+      btnNext.addEventListener("click", () => step(1));
+
+      box.addEventListener("click", (e) => {
+        if (e.target === box || e.target.classList.contains("lightbox-stage")) close();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (box.hidden) return;
+        if (e.key === "Escape") close();
+        else if (e.key === "ArrowLeft") step(-1);
+        else if (e.key === "ArrowRight") step(1);
+      });
+
+      let sx = 0, sy = 0;
+      box.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          sx = e.touches[0].clientX;
+          sy = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      box.addEventListener("touchend", (e) => {
+        if (!e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) step(dx < 0 ? 1 : -1);
+      }, { passive: true });
     })();
   </script>
 </body>

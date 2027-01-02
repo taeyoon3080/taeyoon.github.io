@@ -714,6 +714,58 @@
       color: var(--text-muted);
     }
 
+    /* Sea & Islands — series jump bar between the three islands */
+    .island-jump {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0 2px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .island-jump a {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      min-height: 38px;
+      padding: 5px 13px 5px 11px;
+      border: 1px solid var(--rule);
+      border-radius: 999px;
+      background: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .island-jump a::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .island-jump a:hover,
+    .island-jump a:focus-visible {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .island-jump a:active {
+      opacity: 0.72;
+    }
+
+    .trip-card[id] {
+      scroll-margin-top: 72px;
+    }
+
     .photo-grid {
       display: grid;
       grid-template-columns: 1fr;
@@ -1080,7 +1132,133 @@
             </p>
           </div>
 
-          <article class="trip-card" aria-labelledby="trip-okinawa-title">
+          <nav class="island-jump" aria-label="Islands in this series">
+            <a href="#island-st-lucia" data-ko="세인트루시아 · 2015" data-en="Saint Lucia · 2015">세인트루시아 · 2015</a>
+            <a href="#island-okinawa" data-ko="오키나와 · 2013" data-en="Okinawa · 2013">오키나와 · 2013</a>
+            <a href="#island-kota-kinabalu" data-ko="코타키나발루 · 2011" data-en="Kota Kinabalu · 2011">코타키나발루 · 2011</a>
+          </nav>
+
+          <article class="trip-card" id="island-st-lucia" data-gallery="st-lucia-2015" aria-labelledby="trip-st-lucia-title">
+            <header class="trip-head">
+              <h4 class="trip-title" id="trip-st-lucia-title" data-ko="세인트루시아" data-en="Saint Lucia">세인트루시아</h4>
+              <span class="trip-date">2015.01–02</span>
+            </header>
+            <p class="trip-desc"
+               data-ko="카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 6장 · 여행 지도 1장)."
+               data-en="The twin Pitons, Anse Chastanet, Marigot Bay and Gros Islet on the Caribbean island of Saint Lucia — six photographs and a trip map (January–February 2015).">
+              카리브해 피톤 쌍둥이 화산봉과 앙스 샤스타네트, 마리고 베이, 그로스 아일릿을 오간 기록 (사진 6장 · 여행 지도 1장).
+            </p>
+            <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
+
+            <div class="photo-grid">
+              <figure class="photo-card"
+                      data-cap-ko="2015.01.30 · 바다 위에서 본 피톤 쌍둥이 화산봉"
+                      data-cap-en="2015.01.30 · The Pitons seen from the Caribbean Sea">
+                <a class="photo-link" href="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/01-pitons-from-sea.jpg" width="900" height="1200" loading="lazy" decoding="async"
+                       alt="Twin Pitons volcanic peaks rising from the Caribbean Sea under a cloud-streaked sky"
+                       data-ko-alt="구름 낀 하늘 아래 카리브해 바다 위로 솟은 피톤 쌍둥이 화산봉"
+                       data-en-alt="Twin Pitons volcanic peaks rising from the Caribbean Sea under a cloud-streaked sky" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+                  <span class="photo-text" data-ko="바다 위에서 본 피톤 쌍둥이 화산봉" data-en="The Pitons seen from the Caribbean Sea">바다 위에서 본 피톤 쌍둥이 화산봉</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2015.01.30 · 테라스 너머 피톤 봉우리"
+                      data-cap-en="2015.01.30 · Piton peak beyond a coastal terrace">
+                <a class="photo-link" href="images/islands/st-lucia-2015/02-piton-terrace.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/02-piton-terrace.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="Piton peak rising beyond a veranda with a carved wooden figure and forested hills"
+                       data-ko-alt="나무 조각상이 놓인 테라스 난간 너머로 보이는 피톤 봉우리와 숲"
+                       data-en-alt="Piton peak rising beyond a veranda with a carved wooden figure and forested hills" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+                  <span class="photo-text" data-ko="테라스 너머 피톤 봉우리" data-en="Piton peak beyond a coastal terrace">테라스 너머 피톤 봉우리</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2015.01.30 · 앙스 샤스타네트 해변 수상 택시"
+                      data-cap-en="2015.01.30 · Water taxi off Anse Chastanet">
+                <a class="photo-link" href="images/islands/st-lucia-2015/03-anse-chastanet-boat.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/03-anse-chastanet-boat.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="Small canopied water-taxi boats moored off a beach below a cliff, with sailboats on the horizon"
+                       data-ko-alt="절벽 아래 해변에 정박한 지분 달린 수상 택시 보트들과 수평선 위 요트"
+                       data-en-alt="Small canopied water-taxi boats moored off a beach below a cliff, with sailboats on the horizon" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+                  <span class="photo-text" data-ko="앙스 샤스타네트 해변 수상 택시" data-en="Water taxi off Anse Chastanet">앙스 샤스타네트 해변 수상 택시</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2015.01.30 · 짚 파라솔 늘어선 화산모래 해변"
+                      data-cap-en="2015.01.30 · Thatched umbrellas along the volcanic sand beach">
+                <a class="photo-link" href="images/islands/st-lucia-2015/04-anse-chastanet-beach.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/04-anse-chastanet-beach.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="Thatched parasols and loungers lining a dark volcanic sand beach below a forested headland"
+                       data-ko-alt="숲 덮인 갑각 아래 짚 파라솔과 선베드가 늘어선 검은 화산모래 해변"
+                       data-en-alt="Thatched parasols and loungers lining a dark volcanic sand beach below a forested headland" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.01.30</span></span>
+                  <span class="photo-text" data-ko="짚 파라솔 늘어선 화산모래 해변" data-en="Thatched umbrellas along the volcanic sand beach">짚 파라솔 늘어선 화산모래 해변</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2015.01.31 · 그로스 아일릿 앞바다와 요트들"
+                      data-cap-en="2015.01.31 · Turquoise bay and sailboats off Gros Islet">
+                <a class="photo-link" href="images/islands/st-lucia-2015/05-gros-islet-bay.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/05-gros-islet-bay.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="Clear turquoise shallows and sailboats anchored off a small green headland at Gros Islet"
+                       data-ko-alt="그로스 아일릿 앞 에메랄드빛 얕은 바다와 정박한 요트들"
+                       data-en-alt="Clear turquoise shallows and sailboats anchored off a small green headland at Gros Islet" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.01.31</span></span>
+                  <span class="photo-text" data-ko="그로스 아일릿 앞바다와 요트들" data-en="Turquoise bay and sailboats off Gros Islet">그로스 아일릿 앞바다와 요트들</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2015.02.03 · 야자수 실루엣 너머 황금빛 노을"
+                      data-cap-en="2015.02.03 · Golden sunset through palm silhouettes">
+                <a class="photo-link" href="images/islands/st-lucia-2015/06-caribbean-sunset.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/06-caribbean-sunset.jpg" width="1200" height="1200" loading="lazy" decoding="async"
+                       alt="Golden sunset behind silhouetted palm trees along the water with small boats at anchor"
+                       data-ko-alt="물가에 늘어선 야자수 실루엣 뒤로 번지는 황금빛 노을과 작은 배들"
+                       data-en-alt="Golden sunset behind silhouetted palm trees along the water with small boats at anchor" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.02.03</span></span>
+                  <span class="photo-text" data-ko="야자수 실루엣 너머 황금빛 노을" data-en="Golden sunset through palm silhouettes">야자수 실루엣 너머 황금빛 노을</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card wide"
+                      data-cap-ko="2015.01–02 · 2015 세인트루시아 여행 지도"
+                      data-cap-en="2015.01–02 · Trip map of Saint Lucia (2015)">
+                <a class="photo-link" href="images/islands/st-lucia-2015/07-st-lucia-map.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/st-lucia-2015/07-st-lucia-map.jpg" width="1200" height="675" loading="lazy" decoding="async"
+                       alt="Trip map of Saint Lucia: a Caribbean overview map and an island map marked with a pin at St. Lucia"
+                       data-ko-alt="카리브해 지역 지도와 세인트루시아 섬 지도 — 세인트루시아에 핀을 표시한 2015년 여행 지도"
+                       data-en-alt="Trip map of Saint Lucia: a Caribbean overview map and an island map marked with a pin at St. Lucia" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2015.01–02</span><span class="photo-tag" data-ko="여행 지도" data-en="Trip Map">여행 지도</span></span>
+                  <span class="photo-text" data-ko="2015 세인트루시아 여행 지도" data-en="Trip map of Saint Lucia (2015)">2015 세인트루시아 여행 지도</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="trip-card" id="island-okinawa" data-gallery="okinawa-2013" aria-labelledby="trip-okinawa-title">
             <header class="trip-head">
               <h4 class="trip-title" id="trip-okinawa-title" data-ko="오키나와 · 자마미섬" data-en="Okinawa &amp; Zamami Island">오키나와 · 자마미섬</h4>
               <span class="trip-date">2013.01</span>
@@ -1210,6 +1388,126 @@
                 <figcaption class="photo-caption">
                   <span class="photo-meta"><span class="photo-date">2013.01.30</span></span>
                   <span class="photo-text" data-ko="자마미섬 골목의 고양이 버스·토토로 담장" data-en="Catbus &amp; Totoro mural wall, Zamami">자마미섬 골목의 고양이 버스·토토로 담장</span>
+                </figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article class="trip-card" id="island-kota-kinabalu" data-gallery="kota-kinabalu-2011" aria-labelledby="trip-kota-kinabalu-title">
+            <header class="trip-head">
+              <h4 class="trip-title" id="trip-kota-kinabalu-title" data-ko="코타키나발루 · 사피섬" data-en="Kota Kinabalu &amp; Sapi Island">코타키나발루 · 사피섬</h4>
+              <span class="trip-date">2011.09</span>
+            </header>
+            <p class="trip-desc"
+               data-ko="보르네오섬 키나발루 국립공원과 포링 캐노피 워크웨이, 툰쿠 압둘 라만 해양공원(사피섬)의 숲과 바다 (사진 7장)."
+               data-en="Forest and sea on Borneo — Kinabalu National Park, the Poring Canopy Walkway, and Sapi Island in Tunku Abdul Rahman Marine Park (seven photographs).">
+              보르네오섬 키나발루 국립공원과 포링 캐노피 워크웨이, 툰쿠 압둘 라만 해양공원(사피섬)의 숲과 바다 (사진 7장).
+            </p>
+            <p class="photo-hint" data-ko="사진을 누르면 크게 볼 수 있습니다" data-en="Tap any photo to view it larger">사진을 누르면 크게 볼 수 있습니다</p>
+
+            <div class="photo-grid">
+              <figure class="photo-card wide"
+                      data-cap-ko="2011.09.07 · 사피섬 백사장과 에메랄드빛 바다"
+                      data-cap-en="2011.09.07 · White sand and turquoise sea, Sapi Island">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/01-sapi-beach.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/01-sapi-beach.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="White sand and turquoise shallows at Sapi Island with a small green island offshore"
+                       data-ko-alt="작은 섬을 배경으로 한 사피섬의 하얀 백사장과 에메랄드빛 바다"
+                       data-en-alt="White sand and turquoise shallows at Sapi Island with a small green island offshore" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.07</span></span>
+                  <span class="photo-text" data-ko="사피섬 백사장과 에메랄드빛 바다" data-en="White sand and turquoise sea, Sapi Island">사피섬 백사장과 에메랄드빛 바다</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2011.09.08 · 열대 나무 그늘 아래 조약돌 해변"
+                      data-cap-en="2011.09.08 · Pebble shore beneath a tropical tree, Sapi Island">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/02-sapi-rocky-shore.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/02-sapi-rocky-shore.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="A broad tropical tree overhanging a pebble beach with gentle surf"
+                       data-ko-alt="잔잔한 파도가 밀려드는 조약돌 해변 위로 드리운 커다란 열대 나무"
+                       data-en-alt="A broad tropical tree overhanging a pebble beach with gentle surf" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+                  <span class="photo-text" data-ko="열대 나무 그늘 아래 조약돌 해변" data-en="Pebble shore beneath a tropical tree, Sapi Island">열대 나무 그늘 아래 조약돌 해변</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2011.09.08 · 사피섬 선착장의 사바 국립공원 보트"
+                      data-cap-en="2011.09.08 · Sabah Parks boat moored at Sapi Island">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/03-sabah-parks-boat.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/03-sabah-parks-boat.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="White Sabah Parks patrol boat with a Malaysian flag moored at a wooden jetty beside a white-sand cove"
+                       data-ko-alt="백사장이 있는 만의 나무 부두에 말레이시아 국기와 함께 정박한 사바 국립공원 보트"
+                       data-en-alt="White Sabah Parks patrol boat with a Malaysian flag moored at a wooden jetty beside a white-sand cove" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+                  <span class="photo-text" data-ko="사피섬 선착장의 사바 국립공원 보트" data-en="Sabah Parks boat moored at Sapi Island">사피섬 선착장의 사바 국립공원 보트</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2011.09.06 · 포링 캐노피 워크웨이 출렁다리"
+                      data-cap-en="2011.09.06 · Poring Canopy Walkway suspension bridge">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/04-poring-canopy-walkway.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/04-poring-canopy-walkway.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="Narrow suspension bridge with rope and mesh railings running through the rainforest canopy at Poring"
+                       data-ko-alt="포링 열대우림 숲 위로 이어진 밧줄과 그물 난간의 좁은 출렁다리"
+                       data-en-alt="Narrow suspension bridge with rope and mesh railings running through the rainforest canopy at Poring" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.06</span></span>
+                  <span class="photo-text" data-ko="포링 캐노피 워크웨이 출렁다리" data-en="Poring Canopy Walkway suspension bridge">포링 캐노피 워크웨이 출렁다리</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2011.09.07 · 얕은 바다에서 만난 대왕조개"
+                      data-cap-en="2011.09.07 · Giant clam in clear shallow water">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/05-giant-clam.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/05-giant-clam.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="A hand holding a giant clam with wavy shell edges above clear shallow sea water"
+                       data-ko-alt="맑고 얕은 바다 위로 손에 들어 올린 물결무늬 대왕조개"
+                       data-en-alt="A hand holding a giant clam with wavy shell edges above clear shallow sea water" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.07</span></span>
+                  <span class="photo-text" data-ko="얕은 바다에서 만난 대왕조개" data-en="Giant clam in clear shallow water">얕은 바다에서 만난 대왕조개</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2011.09.08 · 사피섬 숲길의 야생 왕도마뱀"
+                      data-cap-en="2011.09.08 · Wild monitor lizard on Sapi Island">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/06-monitor-lizard.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/06-monitor-lizard.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="A large dark monitor lizard walking across leaf-littered ground in low jungle"
+                       data-ko-alt="낙엽이 깔린 숲 바닥을 기어가는 검은 빛깔의 커다란 왕도마뱀"
+                       data-en-alt="A large dark monitor lizard walking across leaf-littered ground in low jungle" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+                  <span class="photo-text" data-ko="사피섬 숲길의 야생 왕도마뱀" data-en="Wild monitor lizard on Sapi Island">사피섬 숲길의 야생 왕도마뱀</span>
+                </figcaption>
+              </figure>
+
+              <figure class="photo-card"
+                      data-cap-ko="2011.09.08 · 부두 아래 떼 지은 물고기들"
+                      data-cap-en="2011.09.08 · School of fish beneath the jetty">
+                <a class="photo-link" href="images/islands/kota-kinabalu-2011/07-jetty-fish.jpg" target="_blank" rel="noopener">
+                  <img src="images/islands/kota-kinabalu-2011/07-jetty-fish.jpg" width="1200" height="800" loading="lazy" decoding="async"
+                       alt="A dense school of small fish visible in green shallows beneath a wooden jetty"
+                       data-ko-alt="나무 부두 아래 옅은 물속에 무리 지어 헤엄치는 작은 물고기들"
+                       data-en-alt="A dense school of small fish visible in green shallows beneath a wooden jetty" />
+                </a>
+                <figcaption class="photo-caption">
+                  <span class="photo-meta"><span class="photo-date">2011.09.08</span></span>
+                  <span class="photo-text" data-ko="부두 아래 떼 지은 물고기들" data-en="School of fish beneath the jetty">부두 아래 떼 지은 물고기들</span>
                 </figcaption>
               </figure>
             </div>
@@ -1628,11 +1926,18 @@
       applyLang(initialLang);
     })();
 
-    /* Sea & Islands photo lightbox (opens instead of the link; the link stays as a no-JS fallback) */
+    /* Sea & Islands photo lightbox — one independent gallery per island card (data-gallery); the link stays as a no-JS fallback */
     (function () {
-      const links = Array.from(document.querySelectorAll(".photo-grid .photo-link"));
       const box = document.getElementById("lightbox");
-      if (!links.length || !box) return;
+      if (!box) return;
+      const groups = new Map();
+      document.querySelectorAll(".photo-grid .photo-link").forEach((link) => {
+        const card = link.closest("[data-gallery]");
+        const key = card ? card.dataset.gallery : "_default";
+        if (!groups.has(key)) groups.set(key, []);
+        groups.get(key).push(link);
+      });
+      if (!groups.size) return;
       const img = box.querySelector(".lightbox-img");
       const cap = box.querySelector(".lightbox-cap");
       const count = box.querySelector(".lightbox-count");
@@ -1640,10 +1945,12 @@
       const btnPrev = box.querySelector(".lightbox-prev");
       const btnNext = box.querySelector(".lightbox-next");
       let idx = 0;
+      let active = [];
       let lastFocus = null;
 
       function render() {
-        const link = links[idx];
+        const link = active[idx];
+        if (!link) return;
         const fig = link.closest("figure");
         const thumb = link.querySelector("img");
         const lang = document.documentElement.lang === "ko" ? "ko" : "en";
@@ -1654,11 +1961,12 @@
         cap.dataset.ko = fig ? (fig.dataset.capKo || "") : "";
         cap.dataset.en = fig ? (fig.dataset.capEn || "") : "";
         cap.textContent = lang === "en" ? cap.dataset.en : cap.dataset.ko;
-        count.textContent = (idx + 1) + " / " + links.length;
+        count.textContent = (idx + 1) + " / " + active.length;
       }
 
-      function open(i) {
-        idx = (i + links.length) % links.length;
+      function open(list, i) {
+        active = list;
+        idx = (i + active.length) % active.length;
         lastFocus = document.activeElement;
         render();
         box.hidden = false;
@@ -1673,15 +1981,18 @@
       }
 
       function step(delta) {
-        idx = (idx + delta + links.length) % links.length;
+        if (!active.length) return;
+        idx = (idx + delta + active.length) % active.length;
         render();
       }
 
-      links.forEach((link, i) => {
-        link.addEventListener("click", (e) => {
-          if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
-          e.preventDefault();
-          open(i);
+      groups.forEach((list) => {
+        list.forEach((link, i) => {
+          link.addEventListener("click", (e) => {
+            if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+            e.preventDefault();
+            open(list, i);
+          });
         });
       });
 
